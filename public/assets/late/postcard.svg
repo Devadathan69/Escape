@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Emma’s retained half of a Greyhaven postcard</title>
+  <desc id="desc">A torn half postcard with an old streetlamp and a bent section of railing along its irregular left edge, mounted on a dark album page.</desc>
+  <defs>
+    <clipPath id="tear"><path d="m362 73 294 0v285H345l11-22-19-16 20-22-15-23 16-21-14-18 19-23-23-27 15-18-12-21 20-25-16-23z"/></clipPath>
+    <pattern id="photo" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h6" stroke="#e0c699" opacity=".13"/></pattern>
+  </defs>
+  <rect width="800" height="460" fill="#273333"/><rect x="46" y="39" width="708" height="380" fill="#31403d" stroke="#566b61"/>
+  <text x="78" y="92" fill="#c5c6ad" font-family="monospace" font-size="12" letter-spacing="2">FAMILY ALBUM</text>
+  <g clip-path="url(#tear)"><rect x="260" y="62" width="410" height="310" fill="#c8b68f"/>
+    <path d="m300 242 56-31 34 10 66-40 35 16 29-21 69 38 77-52v108H285z" fill="#a28e72"/>
+    <path d="M285 265q77-38 142-15t99 4 141-10v91H285" fill="#748278"/>
+    <path d="m300 281 92-8 74 8 78-6 130 4v91H300z" fill="#69776d"/>
+    <g stroke="#495d56" stroke-width="3" fill="none"><path d="m316 213 81 8 57 42 72 7 154 35M317 247l76 7 58 35 79 15 148 27M390 214v100m67-58v102m77-89v92m78-75v78"/></g>
+    <g fill="#4c5b50"><path d="M343 137h30l-6 38h-16zM339 133l20-14 19 14zM356 176h8v113h-8zm-9 112h25v6h-25z"/><circle cx="359" cy="120" r="4"/></g>
+    <path d="M306 73h351v285H306z" fill="url(#photo)"/>
+    <path d="M303 80h344v269H303" stroke="#d9c8a7" stroke-width="9" fill="none"/>
+  </g>
+  <g fill="none" stroke="#91a394" stroke-width="1.5"><path d="m219 174 72-9 52-20m-125 93 81 12 39 14"/></g>
+  <g fill="#c9c7a9" font-family="monospace" font-size="14"><text x="81" y="178">Lamp head</text><text x="81" y="242">Bent rail</text><text x="78" y="387" font-size="12">E. Vale / right half retained before withdrawal.</text></g>
+</svg>

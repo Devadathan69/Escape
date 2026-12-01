@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Greyhaven Municipal Bindery counterfoil 19</title>
+  <desc id="desc">A plum-edged cream cover with three punched holes and MICA impressed into it. The municipal binder's carbon is pinned to its lower right corner.</desc>
+  <defs>
+    <pattern id="mat" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M0 23V0h23" fill="none" stroke="#839c91" stroke-opacity=".15"/></pattern>
+    <pattern id="leaf" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 2h6" fill="none" stroke="#b6a78b" stroke-opacity=".18"/></pattern>
+  </defs>
+  <rect width="800" height="460" rx="4" fill="#283734"/><rect width="800" height="460" fill="url(#mat)"/>
+  <g transform="rotate(-4 342 222)">
+    <rect x="121" y="62" width="399" height="331" rx="3" fill="#14201d" opacity=".55"/>
+    <rect x="114" y="54" width="399" height="331" rx="3" fill="#d9c9a9"/><rect x="114" y="54" width="399" height="331" fill="url(#leaf)"/>
+    <path d="M491 54h22v331h-22z" fill="#73475d"/><path d="M166 54v331" stroke="#ac9877" stroke-width="2"/>
+    <g fill="#293a36" stroke="#ad997a" stroke-width="4"><circle cx="141" cy="113" r="10"/><circle cx="141" cy="218" r="10"/><circle cx="141" cy="325" r="10"/></g>
+    <g fill="#4a493d" font-family="monospace"><text x="198" y="105" font-size="12" letter-spacing="3">MUNICIPAL DEPOSIT</text><text x="190" y="223" font-size="64" font-weight="700" letter-spacing="8">MICA</text><text x="198" y="263" font-size="13">Cover impression / received intact</text></g>
+    <path d="M198 128h255m-255 151h255" stroke="#958b71"/>
+  </g>
+  <g transform="rotate(5 564 317)">
+    <rect x="389" y="249" width="313" height="138" fill="#1d2826" opacity=".45"/><rect x="383" y="243" width="313" height="138" fill="#bfd0be"/>
+    <g fill="#33483f" font-family="monospace"><text x="405" y="272" font-size="12" letter-spacing="2">BINDERY / COUNTERFOIL</text><text x="404" y="326" font-size="42" font-weight="700">19</text><text x="478" y="312" font-size="12">J. PIKE</text><text x="478" y="334" font-size="12">Pressure-paper copy</text></g>
+    <path d="M405 285h266m-266 67h266" stroke="#6b8473"/>
+  </g>
+  <text x="27" y="435" fill="#b6c4b5" font-family="monospace" font-size="11" letter-spacing="2.4">MUNICIPAL INTAKE  /  PLATE 19</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="580" viewBox="0 0 920 580" role="img" aria-labelledby="title desc">
+<title id="title">Reverse of print sleeve 17</title><desc id="desc">Emma wrote that the digital copies corrected the clock. Her original shows twelve past eight all summer.</desc>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter><pattern id="rules" width="12" height="46" patternUnits="userSpaceOnUse"><path d="M0 45h12" stroke="#8a9a8e" opacity=".47"/></pattern></defs>
+<rect width="920" height="580" fill="#222926"/><path d="M21 12l872 9 8 535-877 9z" fill="#c9bda3"/><path d="M64 79h789v398H64z" fill="url(#rules)"/><path d="M155 66v421" stroke="#aa7267" opacity=".55"/>
+<circle cx="755" cy="174" r="55" fill="none" stroke="#8a7854" stroke-width="14" opacity=".26"/><text x="81" y="66" fill="#5e6659" font-family="monospace" font-size="16" letter-spacing="4">NORTHBANK CONTACT SLEEVE</text>
+<g fill="#46594d" font-family="Georgia,serif" font-style="italic" font-size="32" transform="rotate(-2 300 300)"><text x="185" y="178">They corrected the digital picture</text><text x="183" y="224">so the hands would show evening.</text><text x="184" y="270">Please don’t correct mine.</text><text x="180" y="340">That clock stuck at twelve past eight</text><text x="177" y="386">the whole summer.</text><text x="611" y="438">— Em</text></g>
+<path d="M64 516h243" stroke="#767d6e"/><text x="65" y="540" font-family="monospace" font-size="13" fill="#5e6659" letter-spacing="2">SLEEVE 017 · REVERSE</text><rect width="914" height="573" filter="url(#grain)" opacity=".07"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="395" viewBox="0 0 900 395" role="img" aria-labelledby="title desc">
+  <title id="title">Pier Room contact strip, exposures 17 and 18</title>
+  <desc id="desc">One fixed camera sees the west wall at first and second bells. A chipped blue cup appears only in exposure 18.</desc>
+  <defs>
+    <pattern id="holes" width="43" height="16" patternUnits="userSpaceOnUse"><rect x="8" y="2" width="18" height="12" rx="3" fill="#b4b9aa"/></pattern>
+    <pattern id="wall" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#868d80"/><path d="M0 8h9" stroke="#7d857a" opacity=".45"/></pattern>
+    <g id="set"><rect width="397" height="238" fill="url(#wall)"/><path d="M0 65h397M72 0v140" stroke="#667168" stroke-width="2"/><path d="M0 183l69-44h260l68 34v65H0z" fill="#5b6259"/><path d="M61 149h267l-11 15H42z" fill="#a0a99a"/><path d="M69 140h260v9H61z" fill="#c3c4af"/><path d="M293 49q10 9 17 1-4 12-16 8z" fill="#535e55"/><text x="21" y="43" fill="#38473e" font-family="monospace" font-size="22" letter-spacing="5">WEST</text></g>
+  </defs>
+  <rect width="900" height="395" fill="#171e1b"/><path fill="url(#holes)" d="M0 10h900v16H0zM0 369h900v16H0z"/>
+  <g transform="translate(35 70)"><use href="#set"/></g>
+  <g transform="translate(468 70)"><use href="#set"/><path d="M187 106h55l-4 27q-3 10-20 10h-9q-17 0-19-10z" fill="#426f8a" stroke="#273f4a" stroke-width="2"/><path d="M242 110q22-3 16 10-4 9-18 10" fill="none" stroke="#426f8a" stroke-width="6"/><path d="M187 106h24l4 4 4-4h23" fill="none" stroke="#d2d0b8" stroke-width="3"/></g>
+  <g font-family="monospace" font-size="15" fill="#d6be8b" letter-spacing="2"><text x="35" y="54">M / 17</text><text x="468" y="54">M / 18</text><text x="35" y="339">FIRST BELL</text><text x="468" y="339">SECOND BELL</text></g>
+</svg>

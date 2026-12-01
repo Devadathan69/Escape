@@ -1,0 +1,10 @@
+.work
+.next
+out
+node_modules
+test-results
+playwright-report
+public/assets
+docs/screenshots
+*.tsbuildinfo
+next-env.d.ts
