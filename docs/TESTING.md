@@ -20,9 +20,9 @@ pnpm.cmd test:e2e
 | --- | --- |
 | TypeScript and ESLint | Type-safe content, React and application code. The separately configured `format:check` script checks source and configuration formatting. |
 | `scripts/validate-content.ts` | Unique identifiers, referenced media, declared counts, reachable findings, gated exhibits, solutions and three-stage hints. A final required finding cannot bypass an earlier mandatory branch. |
-| `scripts/simulate-campaign.ts` | The real dependency and ending rules admit routes to all seven endings in Story, Investigator and Nightmare. Simulated routes pin the evidence they consume and restore discarded sources. |
+| `scripts/simulate-campaign.ts` | The actual game rules can reach each of the 100 outcomes in Story, Investigator and Nightmare. Simulated routes file narrative decisions, pin evidence, restore discarded sources and validate the resulting saves. |
 | Vitest | Rule evaluation, normalization, rejection of missing evidence, manual links, window transitions, achievements, ending conditions, save schema migration/validation, finding metadata and deterministic daily cases. |
-| Desktop Playwright | Enter the game, inspect and pin sources through application windows, file required findings and advance through the full 12-chapter campaign. The workstation suite exercises the desktop itself. |
+| Desktop Playwright | Complete two 12-chapter routes, observe the live caption change, sync the CCTV clocks, read the selected route’s follow-up evidence, and fork the final disclosure to collect another ending. Verify the exported closing file. |
 | Mobile Playwright | Test touch-sized navigation, panel switching and a seeded daily case. Download both PNG sizes and inspect their actual image headers and dimensions. |
 
 The development solution fixture is `tests/fixtures/campaign.ts`. It supplies narrative routes and uses the same accepted-answer data as deterministic evaluation. The full browser test drives normal user controls. Fixture and editorial documents are outside the static asset directory.

@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, HardDrive, ShieldCheck } from 'lucide-react'
 import { actions, useGame } from '@/stores/game'
 import type { Difficulty } from '@/engine/types'
@@ -53,6 +53,7 @@ function BootScreen({ finish, reduced }: { finish: () => void; reduced: boolean 
 export default function Game() {
   const ready = useGame((s) => s.ready),
     save = useGame((s) => s.save),
+    workspaceRevision = useGame((s) => s.workspaceRevision),
     storageIssue = useGame((s) => s.storageIssue)
   const [screen, setScreen] = useState<'title' | 'boot' | 'desktop'>('title')
   const [panel, setPanel] = useState<PanelName | null>(null)
@@ -227,10 +228,16 @@ export default function Game() {
         />
       )}
       {screen === 'desktop' && (
-        <>
+        <Fragment key={workspaceRevision}>
           <Desktop home={home} panel={setPanel} daily={() => setDaily({})} blocked={!!(panel || daily || share)} />
-          <CampaignOverlay onHome={home} />
-        </>
+          <CampaignOverlay
+            onHome={home}
+            onTimeline={() => {
+              actions.dismissSummary()
+              setPanel('timeline')
+            }}
+          />
+        </Fragment>
       )}
       {panel && (
         <Panels
@@ -242,6 +249,8 @@ export default function Game() {
           }}
           enter={enter}
           home={home}
+          timeline={() => setPanel('timeline')}
+          fork={(id) => void connect(() => actions.forkTimeline(id), false, true)}
           share={() => {
             setPanel(null)
             setShare(true)

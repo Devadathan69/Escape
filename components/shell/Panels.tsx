@@ -19,12 +19,15 @@ import {
   Upload,
 } from 'lucide-react'
 import { CATALOG, COUNTS } from '@/content/catalog'
-import { ACHIEVEMENTS, ENDINGS } from '@/engine/rewards'
-import type { Difficulty, Save, Settings } from '@/engine/types'
+import { ACHIEVEMENTS } from '@/engine/rewards'
+import { ENDINGS } from '@/engine/endings'
+import type { CheckpointId, Difficulty, Save, Settings } from '@/engine/types'
+import { MAX_SAVE_SIZE } from '@/lib/persistence/schema'
 import { actions, useGame } from '@/stores/game'
 import { elapsed, pad } from './identity'
 import { Dialog } from './Dialog'
 import type { PanelName } from './TitleScreen'
+import { OutcomeArchive, Timeline } from './OutcomeArchive'
 
 interface Props {
   panel: PanelName
@@ -33,6 +36,8 @@ interface Props {
   enter: (n: number, replay: boolean) => void
   home: () => void
   share: () => void
+  timeline: () => void
+  fork: (id: CheckpointId) => void
 }
 
 const modes = [
@@ -177,10 +182,8 @@ function Chapters({ save, enter }: { save: Save; enter: Props['enter'] }) {
   )
 }
 
-function Collection({ save, share }: { save: Save; share: () => void }) {
-  const [tab, setTab] = useState<'achievements' | 'endings'>('achievements')
-  const rewards = tab === 'achievements' ? ACHIEVEMENTS : ENDINGS
-  const unlocked = tab === 'achievements' ? save.achievements : save.endings
+function Collection({ save, share, timeline }: { save: Save; share: () => void; timeline: () => void }) {
+  const [tab, setTab] = useState<'achievements' | 'endings'>(save.ending ? 'endings' : 'achievements')
   return (
     <>
       <div className="nx-player-stats">
@@ -211,24 +214,31 @@ function Collection({ save, share }: { save: Save; share: () => void }) {
           </small>
         </button>
       </div>
-      <div className="nx-rewards">
-        {rewards.map((r, i) => {
-          const done = unlocked.includes(r.id)
-          return (
-            <article className={done ? 'nx-reward nx-earned' : 'nx-reward'} key={r.id}>
-              {done ? <Trophy size={18} /> : <LockKeyhole size={16} />}
-              <div>
-                <h3>{!done && tab === 'endings' ? `Sealed ending ${pad(i + 1)}` : r.title}</h3>
-                {(done || tab === 'achievements') && <p>{r.description}</p>}
-              </div>
-            </article>
-          )
-        })}
-      </div>
+      {tab === 'endings' ? (
+        <OutcomeArchive save={save} />
+      ) : (
+        <div className="nx-rewards">
+          {ACHIEVEMENTS.map((r) => {
+            const done = save.achievements.includes(r.id)
+            return (
+              <article className={done ? 'nx-reward nx-earned' : 'nx-reward'} key={r.id}>
+                {done ? <Trophy size={18} /> : <LockKeyhole size={16} />}
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>{r.description}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      )}
       {save.started && (
         <div className="nx-dialog-actions">
           <button className="nx-btn nx-btn-secondary" onClick={share}>
             <Download size={16} /> Investigation card
+          </button>
+          <button className="nx-btn nx-btn-secondary" onClick={timeline}>
+            Timeline checkpoints
           </button>
         </div>
       )}
@@ -266,7 +276,7 @@ function SettingsPanel({ save, home }: { save: Save; home: () => void }) {
         await actions.reset()
         home()
       } else if (candidate) {
-        if (candidate.size > 2_000_000) throw new Error('Choose a save file smaller than 2 MB.')
+        if (candidate.size > MAX_SAVE_SIZE) throw new Error('Choose a save file smaller than 10 MB.')
         await actions.importSave(JSON.parse(await candidate.text()))
         setMessage('Investigation imported. Continue from the title screen.')
         home()
@@ -437,12 +447,13 @@ const shortcuts = [
   ['Escape', 'Dismiss the active menu or dialog'],
 ]
 
-export function Panels({ panel, close, start, enter, home, share }: Props) {
+export function Panels({ panel, close, start, enter, home, share, timeline, fork }: Props) {
   const save = useGame((s) => s.save)
   const titles: Record<PanelName, [string, string]> = {
     new: ['New investigation', 'Campaign setup'],
     chapters: ['Case files', 'Campaign archive'],
     collection: ['Your collection', 'Investigator record'],
+    timeline: ['Timeline checkpoints', 'Investigator record'],
     settings: ['Settings', 'NEXUS OS'],
     about: ['Credits', 'ESCAPE.EXE'],
     privacy: ['Privacy', 'Local investigation'],
@@ -450,10 +461,16 @@ export function Panels({ panel, close, start, enter, home, share }: Props) {
   }
   const [title, label] = titles[panel]
   return (
-    <Dialog title={title} label={label} close={close} wide={panel === 'chapters' || panel === 'collection'}>
+    <Dialog
+      title={title}
+      label={label}
+      close={close}
+      wide={['chapters', 'collection', 'timeline'].includes(panel)}
+    >
       {panel === 'new' && <NewCase save={save} start={start} />}
       {panel === 'chapters' && <Chapters save={save} enter={enter} />}
-      {panel === 'collection' && <Collection save={save} share={share} />}
+      {panel === 'collection' && <Collection save={save} share={share} timeline={timeline} />}
+      {panel === 'timeline' && <Timeline save={save} fork={fork} />}
       {panel === 'settings' && <SettingsPanel save={save} home={home} />}
       {panel === 'shortcuts' && (
         <div className="nx-shortcuts">

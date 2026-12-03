@@ -13,7 +13,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
-import { useGame } from '../../stores/game'
+import { actions, useGame } from '../../stores/game'
 import { recordings } from './audio-index'
 import { matches, transcript, type DeskRecord } from './records'
 import {
@@ -30,6 +30,41 @@ import {
   type OpenApp,
 } from './Reader'
 import { Plate } from './Plates'
+import { CameraAlignment } from './CameraAlignment'
+
+function CaptionWatch() {
+  const altered = useGame((s) => s.save.captionAltered)
+  const onFirstDesk = useGame((s) => s.save.chapter === 1)
+  useEffect(() => {
+    if (altered || !onFirstDesk) return
+    const update = window.setTimeout(() => actions.revealCaptionRevision(), 2400)
+    return () => window.clearTimeout(update)
+  }, [altered, onFirstDesk])
+  return (
+    <section className="nxv-caption-watch" data-revised={altered} aria-label="Family album caption">
+      <div className="nxv-caption-current" role="status" data-testid="live-caption">
+        <small>{altered ? 'Revision 02 received · source still open' : 'Family album · revision 01'}</small>
+        <strong>{altered ? 'Adrian Vale, alone.' : 'Summer at Northbank'}</strong>
+      </div>
+      <details>
+        <summary>Caption revision history</summary>
+        <dl>
+          <div>
+            <dt>01 · Family album</dt>
+            <dd>Summer at Northbank</dd>
+          </div>
+          {altered && (
+            <div>
+              <dt>02 · Asterion archive mirror</dt>
+              <dd>Adrian Vale, alone.</dd>
+            </div>
+          )}
+        </dl>
+        <p>Two children are visible. The hand-stamped date belongs to the physical print.</p>
+      </details>
+    </section>
+  )
+}
 
 function GalleryView({ record: r, all, openApp }: { record: DeskRecord; all: DeskRecord[]; openApp: OpenApp }) {
   const [zoom, setZoom] = useState(1)
@@ -41,6 +76,7 @@ function GalleryView({ record: r, all, openApp }: { record: DeskRecord; all: Des
   return (
     <article className="nxv-sheet">
       <RecordHeader record={r} eyebrow="Photographic collection" />
+      {r.id === 'c01a03' && <CaptionWatch />}
       <div className="nxv-media-controls">
         <button aria-label="Zoom out" disabled={zoom <= 0.75} onClick={() => setZoom(zoom - 0.25)}>
           <ZoomOut size={15} />
@@ -351,12 +387,15 @@ function AudioView({ record: r, all, openApp }: { record: DeskRecord; all: DeskR
 
 export default function Media({ app, records, focusId, openApp }: WorkspaceProps) {
   const [query, setQuery] = useState('')
+  const [aligning, setAligning] = useState(false)
   const gallery = app === 'gallery',
     video = app === 'cctv'
   const all = records.filter(
     (r) => r.app === app || (gallery ? r.kind === 'image' : video ? r.kind === 'video' : r.kind === 'audio'),
   )
   const list = all.filter((r) => matches(r, query))
+  const lobby = video && all.find((r) => r.id === 'c03a03')
+  const east = video && all.find((r) => r.id === 'c03a04')
   const { record, select, showDocument, back } = useSelected(list, focusId)
   const Icon = gallery ? ImageIcon : video ? Camera : AudioLines
   return (
@@ -371,21 +410,44 @@ export default function Media({ app, records, focusId, openApp }: WorkspaceProps
           setValue={setQuery}
           label={gallery ? 'Find photographs' : video ? 'Find cameras or frames' : 'Find recordings'}
         />
+        {lobby && east && (
+          <button
+            type="button"
+            className="nxv-muted-button"
+            aria-pressed={aligning}
+            onClick={() => setAligning(!aligning)}
+          >
+            {aligning ? 'Back to recordings' : 'Compare camera clocks'}
+          </button>
+        )}
       </div>
       <TwoPane
-        showDocument={showDocument}
-        back={back}
+        showDocument={showDocument || aligning}
+        back={() => {
+          if (aligning) setAligning(false)
+          else back()
+        }}
         nav={
           <>
             <div className="nxv-list-heading">
               <span>{gallery ? 'Prints' : video ? 'Camera sources' : 'Recordings'}</span>
               <span>{String(list.length).padStart(2, '0')}</span>
             </div>
-            <RecordList records={list} selected={record?.id} select={select} sub={(r) => r.stamp} />
+            <RecordList
+              records={list}
+              selected={record?.id}
+              select={(id) => {
+                setAligning(false)
+                select(id)
+              }}
+              sub={(r) => r.stamp}
+            />
           </>
         }
       >
-        {record ? (
+        {aligning && lobby && east ? (
+          <CameraAlignment lobby={lobby} east={east} openApp={openApp} />
+        ) : record ? (
           gallery ? (
             <GalleryView key={record.id} record={record} all={all} openApp={openApp} />
           ) : video ? (

@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useGame } from '../../stores/game'
+import { onStoryRoute } from '../../engine/narrative'
 import { Archive, Orion } from './Archive'
 import { Mailbox, Messenger } from './Correspondence'
 import { Browser, Calendar } from './Directory'
@@ -32,13 +33,17 @@ export default function VirtualApp(props: AppProps) {
   const completed = useGame((s) => s.save.completed)
   const restored = useGame((s) => s.save.restored)
   const seen = useGame((s) => s.save.seen)
+  const story = useGame((s) => s.save.story)
   const [revealed, setRevealed] = useState<number[]>([])
   const deskVolume = props.focusId?.match(/^desk-(\d+)-/)
   const actual = props.focusId
     ? (library.find((c) => c.n === Number(deskVolume?.[1]) || c.artifacts.some((r) => r.id === props.focusId)) ??
       chapter)
     : chapter
-  const records = useMemo(() => (actual ? makeRecords(actual) : []), [actual])
+  const records = useMemo(
+    () => (actual ? makeRecords(actual).filter((record) => onStoryRoute(record, story)) : []),
+    [actual, story],
+  )
   if (!actual)
     return (
       <div className="nxv">

@@ -2,11 +2,13 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { loadThrough } from '../../content/catalog'
 import { available, connect, decisionTrust, evaluate, freshSave, matches, normalize } from '../../engine/model'
 import type { Chapter, Save } from '../../engine/types'
-import { ACHIEVEMENTS, ENDINGS, award, decideEnding } from '../../engine/rewards'
+import { ACHIEVEMENTS, award } from '../../engine/rewards'
+import { ENDINGS, continuationFile, decideEnding, endingFamily } from '../../engine/endings'
+import { forkCheckpoint, onStoryRoute, pendingCrossing, recordCrossing } from '../../engine/narrative'
 import { fixtureAnswers, validateContent } from '../../engine/validate'
 import { nightmareCheck } from '../../engine/variants'
 import { checkReferences, parseSave } from '../../lib/persistence/schema'
-import { ROUTES, simulate } from '../fixtures/campaign'
+import { ROUTES, simulate, storyRoute } from '../fixtures/campaign'
 
 let chapters: Chapter[], full: Save
 beforeAll(async () => {
@@ -87,20 +89,39 @@ describe('campaign integrity', () => {
 })
 
 describe('dispositions and collection', () => {
+  it('assigns one number, written scene, and sequel lead to each of the 100 outcomes', () => {
+    expect(ENDINGS).toHaveLength(100)
+    for (const field of ['id', 'number', 'title', 'epilogue', 'nextLead'] as const)
+      expect(new Set(ENDINGS.map((ending) => ending[field])).size).toBe(100)
+    expect(continuationFile('guardian.press.named')).toMatchObject({
+      custodian: 'press',
+      testimony: 'Ora Lane',
+      orion: 'restricted',
+    })
+    expect(continuationFile('guardian.press.protected').testimony).toBe('W-03')
+  })
   for (const difficulty of ['Story', 'Investigator', 'Nightmare'] as const) {
-    for (const ending of ENDINGS)
-      it(difficulty + ' reaches ' + ending.title, () => {
-        const s = simulate(chapters, ROUTES[ending.id], difficulty)
-        expect(s.ending).toBe(ending.id)
-        expect(() => checkReferences(s, chapters)).not.toThrow()
-      })
+    it(
+      difficulty + ' reaches all 100 outcomes through actual play rules',
+      () => {
+        for (const ending of ENDINGS) {
+          const s = simulate(chapters, ROUTES[ending.family.id], difficulty, storyRoute(ending))
+          expect(s.ending).toBe(ending.id)
+          expect(() => checkReferences(s, chapters)).not.toThrow()
+        }
+      },
+      10000,
+    )
   }
   it('protects secret and deliberative outcomes with evidence and trust', () => {
     const forged = { ...full, completed: full.completed.filter((id) => id !== 'c03x') }
-    expect(decideEnding(forged)).toBe('witness')
-    expect(decideEnding({ ...full, links: [] })).toBe('silence')
+    expect(endingFamily(forged)).toBe('witness')
+    expect(endingFamily({ ...full, links: [] })).toBe('silence')
     const trust = decisionTrust({ ...full.decisions, c10p10: 'Send the full archive' })
-    expect(decideEnding({ ...full, trust })).toBe('silence')
+    expect(endingFamily({ ...full, trust })).toBe('silence')
+    const inherited = { ...full, decisions: { ...full.decisions, c12p11: 'Entrust Subject 07' } }
+    expect(endingFamily(inherited)).toBe('inheritance')
+    expect(endingFamily({ ...inherited, story: { ...inherited.story, echo: 'provisional' } })).toBe('truth')
   })
   it('resolves every permitted combination of custody, disclosure, accusation and disposition', () => {
     const choices = (id: string) => chapters.flatMap((c) => c.puzzles).find((p) => p.id === id)!.answer
@@ -121,13 +142,46 @@ describe('dispositions and collection', () => {
             expect(valid.has(ending)).toBe(true)
             reached.add(ending)
           }
-    expect(reached.size).toBe(7)
+    expect(reached.size).toBe(10)
   })
   it('recognizes real only-earned achievements and preserves prior outcomes', () => {
     expect(ACHIEVEMENTS.length).toBeGreaterThanOrEqual(30)
     expect(award(freshSave(), chapters).achievements).toEqual([])
     expect(full.achievements).toContain('two-signatures')
     expect(award({ ...full, endings: ENDINGS.map((e) => e.id) }, chapters).achievements).toContain('all-endings')
+  })
+})
+
+describe('story choices and timeline checkpoints', () => {
+  it('shows exactly one Chapter 3 callback for the photo decision and carries the ORION correction forward', () => {
+    const mailbox = chapters[2].artifacts.filter((a) => a.when)
+    for (const [photo, id] of [
+      ['family', 'c03a16'],
+      ['press', 'c03a17'],
+      ['sealed', 'c03a18'],
+    ] as const)
+      expect(mailbox.filter((a) => onStoryRoute(a, { photo })).map((a) => a.id)).toEqual([id])
+    const reply = chapters[10].artifacts.filter((a) => a.when)
+    expect(reply.filter((a) => onStoryRoute(a, { echo: 'correct' })).map((a) => a.id)).toEqual(['c11a16'])
+    expect(reply.filter((a) => onStoryRoute(a, { echo: 'provisional' })).map((a) => a.id)).toEqual(['c11a17'])
+  })
+  it('forks from before a decision, preserving discoveries and retiring checkpoints from the abandoned timeline', () => {
+    const previous = forkCheckpoint(full, 'photo')!
+    expect(previous.endings).toEqual(full.endings)
+    expect(previous.ending).toBeNull()
+    expect(previous.maxChapter).toBe(1)
+    expect(previous.story).toEqual({})
+    expect(pendingCrossing(previous)?.id).toBe('photo')
+    expect(Object.keys(previous.checkpoints)).toEqual(['photo'])
+    const fork = recordCrossing(previous, 'photo', 'press')!
+    expect(fork.story.photo).toBe('press')
+    expect(recordCrossing(fork, 'photo', 'family')).toBeNull()
+    expect(() => checkReferences(fork, chapters)).not.toThrow()
+    const finale = forkCheckpoint(full, 'finale')!
+    expect(finale.story).toEqual(full.story)
+    expect(finale.decisions.c12p09).toBeUndefined()
+    expect(finale.completed).not.toContain('c12p12')
+    expect(() => checkReferences(finale, chapters)).not.toThrow()
   })
 })
 
@@ -140,10 +194,18 @@ describe('local save files', () => {
   it('migrates version 1 records and recovers defaults', () => {
     const old = { version: 1, chapter: 1, completed: [], evidence: ['c01a01'], settings: { master: 15 } }
     const s = parseSave(old)
-    expect(s.version).toBe(2)
+    expect(s.version).toBe(3)
     expect(s.seen).toContain('c01a01')
     expect(s.settings.master).toBe(15)
     expect(() => checkReferences(s, chapters.slice(0, 1))).not.toThrow()
+  })
+  it('migrates the original seven endings and preserves the old campaign findings', () => {
+    const s = parseSave({ ...full, version: 2, ending: 'archivist', endings: ['archivist', 'guardian'] })
+    expect(s.ending).toBe('archivist.sealed.protected')
+    expect(s.endings).toEqual(['archivist.sealed.protected', 'guardian.sealed.protected'])
+    expect(s.completed).toEqual(full.completed)
+    expect(s.checkpoints).toEqual({})
+    expect(() => checkReferences(s, chapters)).not.toThrow()
   })
   it('rejects unknown versions, polluted record keys, nonexistent references and incomplete decisions', () => {
     expect(() => parseSave({ ...full, version: 99 })).toThrow()
@@ -151,5 +213,6 @@ describe('local save files', () => {
     expect(() => checkReferences({ ...full, evidence: [...full.evidence, 'c01a999'] }, chapters)).toThrow()
     expect(() => checkReferences({ ...full, decisions: {} }, chapters)).toThrow()
     expect(() => parseSave({ ...full, settings: { ...full.settings, master: 101 } })).toThrow()
+    expect(() => checkReferences({ ...full, checkpoints: { photo: full.checkpoints.finale } }, chapters)).toThrow()
   })
 })

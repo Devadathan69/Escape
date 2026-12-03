@@ -94,6 +94,100 @@
   justify-content: space-between;
   gap: 16px;
 }
+.inv-crossing {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--iv-rule);
+  border-inline-start: 3px solid var(--iv-gold);
+  background: var(--iv-inset);
+  text-align: start;
+}
+.inv-crossing .inv-meta {
+  color: var(--iv-gold);
+}
+.inv-crossing h3 {
+  margin-block: 0.45rem 0.3rem;
+  font-size: 1.1rem;
+}
+.inv-crossing p {
+  color: var(--iv-muted);
+}
+.inv-crossing-options {
+  display: grid;
+  gap: 0.38rem;
+  margin-block: 0.8rem;
+  border: 0;
+  padding: 0;
+}
+.inv-crossing-options button {
+  display: grid;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--iv-rule);
+  background: var(--iv-panel);
+  text-align: start;
+}
+.inv-crossing-options button.is-selected {
+  border-color: var(--iv-gold);
+  box-shadow: inset 3px 0 var(--iv-gold);
+}
+.inv-crossing-options small,
+.inv-crossing-receipt b {
+  color: var(--iv-bright);
+}
+.inv-crossing-receipt b {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.inv-transmissions {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 0.7rem;
+}
+.inv-transmissions button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--iv-rule);
+  text-align: start;
+  background: var(--iv-inset);
+  color: var(--iv-bright);
+}
+.inv-transmissions span {
+  display: grid;
+  flex: 1;
+}
+.inv-transmissions small {
+  color: var(--iv-muted);
+}
+.inv-custody {
+  display: flex;
+  gap: 0.55rem 1.5rem;
+  flex-wrap: wrap;
+  margin: 0.9rem 0 0;
+  text-align: start;
+}
+.inv-extra .inv-custody {
+  margin: 0.9rem 0 0;
+}
+.inv-custody dt {
+  font-size: 0.75rem;
+  color: var(--iv-muted, var(--nx-muted));
+}
+.inv-custody dd {
+  margin: 0;
+  font-weight: 650;
+}
+.inv-next-lead {
+  padding: 0.7rem 0.85rem;
+  margin-block: 0.65rem;
+  border-inline-start: 2px solid var(--iv-gold, var(--nx-accent));
+  background: var(--iv-inset, #151c19);
+  text-align: start;
+}
 .inv-meta {
   color: var(--iv-muted);
   font: 600 0.625rem/1.45 var(--iv-mono);

@@ -28,6 +28,7 @@ import { findingMetadata } from '@/engine/metadata'
 import { nightmareCheck } from '@/engine/variants'
 import { actions, useGame } from '@/stores/game'
 import './investigation.css'
+import { BranchMessages, CrossingCard } from './Narrative'
 
 const EvidenceBoard = dynamic(() => import('./EvidenceBoard'), {
   loading: () => (
@@ -491,6 +492,8 @@ function Casebook({ openApp, focusId }: Pick<InvestigationProps, 'openApp' | 'fo
               <p>{solved > 0 && solved >= Math.ceil(mandatory.length / 2) ? chapter.escalation : chapter.intro}</p>
             </div>
           </div>
+          <BranchMessages chapter={chapter} save={save} openApp={openApp} />
+          <CrossingCard chapter={chapter.n} save={save} />
           {solved === mandatory.length && (
             <button
               type="button"

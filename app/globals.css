@@ -767,6 +767,49 @@ textarea:focus-visible,
   font: 11px var(--nx-mono);
   color: var(--nx-muted);
 }
+.nx-outcomes {
+  display: grid;
+  gap: 0.5rem;
+}
+.nx-outcome-family {
+  border: 1px solid var(--nx-line);
+  background: #151c19;
+}
+.nx-outcome-family > summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+.nx-outcome-family > summary::before {
+  content: '+';
+  color: var(--nx-accent);
+}
+.nx-outcome-family[open] > summary::before {
+  content: '−';
+}
+.nx-outcome-family > summary small {
+  margin-inline-start: auto;
+  color: var(--nx-muted);
+  font-family: var(--nx-mono);
+}
+.nx-outcome-family > p,
+.nx-outcome-family .nx-rewards {
+  margin: 0.5rem 0.8rem 0.8rem;
+}
+.nx-outcome-exhibit summary {
+  margin-top: 0.25rem;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  color: var(--nx-accent);
+  cursor: pointer;
+}
+.nx-outcome-exhibit .nx-btn {
+  margin-top: 0.5rem;
+}
 .nx-chapter-buttons {
   display: flex;
 }

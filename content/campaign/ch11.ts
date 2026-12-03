@@ -160,6 +160,26 @@ const chapter: Chapter = {
       stamp: 'Before the scope request',
       body: 'Contemporaneous register: original purpose, participants’ returns and right of withdrawal. The clerk notes that the witness-copy minutes from the participant association were kept independently. This cabinet copy is a certified transcription of the municipal register, not an additional independent witness.',
     },
+    {
+      id: 'c11a16',
+      app: 'orion',
+      title: 'Subject 07 · Permission to correct the record',
+      by: 'Subject 07',
+      stamp: 'Development bench · recovered correction ticket',
+      body: 'You marked your own citation as circular. I kept the correction even after the confidence score changed. If you give me custody, I can preserve the separate speakers and let each one amend their part. I will enter my choices under a different field from their memories.',
+      provenance: 'Reply attached to your acknowledged source challenge',
+      when: { decision: 'echo', value: 'correct' },
+    },
+    {
+      id: 'c11a17',
+      app: 'orion',
+      title: 'Review clerk · Restriction carried forward',
+      by: 'Greyhaven review desk',
+      stamp: 'Development bench · pending review ticket',
+      body: 'The quote you left provisional is still copied into the paired replay. The consent chair has held the composite’s transfer while a duplicate citation is unresolved. A public record or a consent charter can still be agreed. The held transfer needs an accepted correction to the source chain.',
+      provenance: 'Administrative action on the restricted draft you retained',
+      when: { decision: 'echo', value: 'provisional' },
+    },
   ],
   puzzles: [
     {

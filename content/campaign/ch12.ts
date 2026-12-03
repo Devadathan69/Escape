@@ -1,4 +1,5 @@
 import type { Chapter } from '../../engine/types'
+import { FINALE_OPTIONS } from '../../engine/endings'
 
 const chapter: Chapter = {
   n: 12,
@@ -120,11 +121,11 @@ const chapter: Chapter = {
     {
       id: 'c12a12',
       app: 'orion',
-      title: 'Five instructions awaiting signature',
+      title: 'Instructions awaiting signature',
       by: 'ORION / final desk',
       stamp: 'Decision desk / disposition',
       gate: 'c12p08',
-      body: 'Publish findings asks for public accountability with oversight if disclosure is credible. Seal testimony protects Adrian pending later disclosure. Disable ORION ends new reconstruction and retains the verified deposit. Restrict ORION asks for supervised, consent-limited clinical use. Deposit with archivist entrusts the full independently supported trail to the two-reader archive if its provenance has been recovered. The desk weighs prior handling, supporting evidence and the accusation as well.',
+      body: 'Publish findings asks for public accountability with oversight if disclosure is credible. Seal testimony protects Adrian pending later disclosure. Disable ORION ends new reconstruction and retains the verified deposit. Restrict ORION asks for supervised, consent-limited clinical use. Deposit with archivist entrusts the supported trail to the two-reader archive if every margin is recovered.\n\nNegotiate safe passage requests a binding protection order and temporarily holds the evidence. Bring an independent case, protect the sources and leave private records sealed. Release parallel dossiers publishes the official account beside supported, consented corrections. Entrust Subject 07 transfers the assembled record to its subject if your circular citation was corrected at the memory bench.\n\nThe desk weighs prior handling, supporting evidence and the accusation before approving any disposition.',
     },
     {
       id: 'c12a13',
@@ -380,12 +381,12 @@ const chapter: Chapter = {
       app: 'orion',
       needs: ['c12p10'],
       sources: ['c12a12', 'c11a11', 'c12a08'],
-      options: ['Publish findings', 'Seal testimony', 'Disable ORION', 'Restrict ORION', 'Deposit with archivist'],
-      answer: ['Publish findings', 'Seal testimony', 'Disable ORION', 'Restrict ORION', 'Deposit with archivist'],
+      options: [...FINALE_OPTIONS],
+      answer: [...FINALE_OPTIONS],
       hints: [
         'Read the scope of each instruction alongside the earlier outcome estimates.',
         'The system considers trust, evidence, disclosure and the accusation when it carries out a disposition.',
-        'Choose the future you mean to authorize. The instruction sheet explains all five, including the two-reader deposit.',
+        'Choose the future you mean to authorize. Consult the instruction sheet for the required evidence, consent and custody.',
       ],
       feedback: 'Choose a disposition to send to the final certification desk.',
       solved: 'The desk has your instruction. One final evidentiary seal is required.',
@@ -404,7 +405,7 @@ const chapter: Chapter = {
       hints: [
         'Read the docket’s three requirements.',
         'A memory window and a replay establish none of the decisions you actually had available.',
-        'Connect Final preservation rules, Disclosure packet manifest and Five instructions awaiting signature.',
+        'Connect Final preservation rules, Disclosure packet manifest and Instructions awaiting signature.',
       ],
       feedback:
         'The final seal needs a policy, a manifest and an instruction sheet; a replay does not certify a choice.',

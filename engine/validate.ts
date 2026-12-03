@@ -1,6 +1,7 @@
-import { APP_IDS, type Chapter, type Puzzle } from './types'
+import { APP_IDS, STORY_OPTIONS, type Chapter, type Puzzle } from './types'
 import { COUNTS } from '../content/catalog'
 import { matches } from './model'
+import { CROSSINGS } from './narrative'
 
 export function validateContent(chapters: Chapter[]): string[] {
   const issues: string[] = []
@@ -11,6 +12,14 @@ export function validateContent(chapters: Chapter[]): string[] {
   const all = [...allP.map((p) => p.id), ...allA.map((a) => a.id)]
   if (new Set(all).size !== all.length) issues.push('Duplicate campaign identifiers')
   if (chapters.length !== 12) issues.push('Expected twelve chapters')
+  for (const crossing of CROSSINGS) {
+    if (
+      !chapters.find((c) => c.n === crossing.chapter)?.puzzles.some((p) => p.id === crossing.after && !p.optional)
+    )
+      issues.push(crossing.id + ': narrative decision needs a mandatory trigger in its own case')
+    if (STORY_OPTIONS[crossing.id].some((value) => !crossing.options.some((option) => option.id === value)))
+      issues.push(crossing.id + ': narrative choice is missing')
+  }
   const known = new Set<string>()
   for (const [index, c] of chapters.entries()) {
     const prefix = 'c' + String(c.n).padStart(2, '0')
@@ -47,6 +56,8 @@ export function validateContent(chapters: Chapter[]): string[] {
         issues.push(p.id + ': needs three distinct hints')
       for (const id of p.needs) if (!puzzleBy.has(id)) issues.push(p.id + ': unknown prerequisite ' + id)
       for (const id of p.sources) if (!artifactBy.has(id)) issues.push(p.id + ': unknown source ' + id)
+      if (p.sources.some((id) => artifactBy.get(id)?.when))
+        issues.push(p.id + ': story branch controls an essential source')
       if (
         (p.mode === 'link' && (p.options ?? []).some((id) => !artifactBy.has(id))) ||
         (p.mode === 'link' && p.answer.some((id) => !p.sources.includes(id)))

@@ -34,9 +34,11 @@ Choose **Begin investigation**, select a difficulty, and open the Casebook. Pick
 
 ## At the desk
 
-- Work through 121 required findings and 12 optional discoveries across 12 devices. Source comparison, ordering, classification, visual inspection and linked deductions support seven possible endings.
+- Work through 121 required findings and 12 optional discoveries across 12 devices. Four turning points reshape later records and lead to 100 authored outcomes across ten finales.
+- Catch the Gallery rewriting a caption, match the same moment on two surveillance clocks, and investigate a reconstruction that cites your own report.
 - Explore files, mail, chats, calendars, photographs, camera sequences, recordings, deleted items, web snapshots, archive revisions, the simulated terminal and the later ORION console.
 - Pin records to a persistent Evidence Board. Connect sources, annotate them and place them on a timeline. Reopen earlier case files when a later finding needs an older record.
+- Fork at a major decision and keep the endings you already discovered. Export a closing file to carry that outcome into a future case.
 - Collect achievements and ending histories. Chapter replay rewinds that chapter and later findings after confirmation. Export the current save first if you want to preserve both routes.
 - Solve the daily case or open a friend’s seeded challenge. Download a portrait or landscape PNG with spoiler-free results and a challenge link.
 
@@ -74,7 +76,7 @@ All exhibits and messages are fictional. Commands operate on built-in records. T
 | `pnpm dev` | Run the Next.js development server. |
 | `pnpm typecheck` / `pnpm lint` | Check TypeScript and ESLint. |
 | `pnpm validate` | Validate campaign references, reachability, hints, accepted inputs and media paths. |
-| `pnpm simulate` | Exercise seven ending routes at three difficulties. |
+| `pnpm simulate` | Complete 100 ending routes at each of three difficulties. |
 | `pnpm test` | Run the Vitest suite. |
 | `pnpm exec playwright install chromium` | Install the local browser used for end-to-end checks. |
 | `pnpm test:e2e` | Run Playwright against the application. |

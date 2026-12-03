@@ -33,6 +33,10 @@ Ordinary actions work with a keyboard or touch. Ordering has movement buttons, e
 
 ## Consequences and replay
 
-The ending reads earlier handling decisions, the evidence linked across cases, the responsibility finding and the final disposition. Optional findings support a deeper ending. All seven outcomes record an epilogue and enter the local collection. Opening an earlier case for review preserves later work. Replaying it offers a confirmed rewind, useful for trying a different decision.
+Four turning points record who receives the photograph, whether a witness signs by name, how the investigator responds to a circular ORION citation, and where the recovered archive goes. Earlier answers change later correspondence and review records. The gallery retains the changed caption and lets the player compare both versions. The CCTV desk can file its clock correction after the player aligns both views at the same event.
+
+The final disposition considers evidence, consent, trust and the accusation. Ten finales each have ten written outcomes based on archive custody and witness consent. Each ending records what happened and leaves a specific lead for a future case. An exportable closing file describes that world in a versioned JSON format.
+
+The collection keeps every discovered ending. The timeline can restore the moment before a filed decision or before the final disclosure. A fork keeps the collection and makes later findings follow the new route.
 
 The daily investigation is a shorter, self-contained entry point. Each seed selects a hand-authored case family and varies details such as witness names, timings and object marks. Three deductions and their cited records produce a standalone result. The challenge link lets another player investigate the same evidence.

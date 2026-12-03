@@ -29,9 +29,11 @@ The engine performs no random or model-based interpretation of campaign answers.
 
 ## Data and recovery
 
-The current campaign snapshot is schema version 2. Dexie holds the primary snapshot in IndexedDB and a browser-storage backup can preserve the latest revision. Writes are queued. A tab that detects a newer revision reports the conflict so a stale session cannot silently replace the newer snapshot. The UI reports storage problems and provides JSON export.
+The current campaign snapshot is schema version 3. Dexie holds the primary snapshot in IndexedDB and a browser-storage backup can preserve the latest revision. Writes are queued. A tab that detects a newer revision reports the conflict so a stale session cannot silently replace the newer snapshot. The UI reports storage problems and provides JSON export.
 
-The snapshot includes the highest mounted chapter, current device, findings, seen/pinned/restored artifacts, board edges and notes, timeline placements, dialogue replies, decisions, setting values, window geometry, playtime, achievements and ending history. Schema validation bounds values and checks content references. A version 1 import receives current defaults and then undergoes the same consistency checks. Invalid input is rejected before replacing the running campaign.
+The snapshot stores chapter progress, evidence, discussion, settings, the caption revision, four story decisions, up to five checkpoints, and the ending collection. Each checkpoint stores evidence and choices from the moment before the associated decision. Forking restores those fields and retains discoveries from across timelines. Version 1 and 2 imports receive current defaults, and legacy ending IDs map to their sealed-custody outcomes. Both active progress and checkpoint references are validated before import.
+
+`engine/narrative.ts` applies choices and controls which optional correspondence is visible. Essential investigations use evidence shared across all routes. `engine/endings.ts` resolves the finale and the custody and witness outcomes. `content/endings.ts` holds the 100 written closing scenes. A separate versioned closing file carries the consequences and first lead for a future case.
 
 The game starts ambient sound after user interaction. Production assets, including font or media files used by the build, load from the host. The built service worker derives its cache name from asset contents. After installation it can supply the page on offline navigation and serve same-origin assets from the cache.
 

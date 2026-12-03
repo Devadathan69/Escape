@@ -11,15 +11,25 @@ import {
   freshSave,
   unique,
 } from '../engine/model'
-import { award, decideEnding } from '../engine/rewards'
-import type { Chapter, Difficulty, Save, Settings, WindowState } from '../engine/types'
+import { award } from '../engine/rewards'
+import { decideEnding } from '../engine/endings'
+import {
+  CHECKPOINT_CHAPTER,
+  CROSSINGS,
+  forkCheckpoint,
+  pendingCrossing,
+  recordCrossing,
+  rememberCheckpoint,
+} from '../engine/narrative'
+import type { Chapter, CheckpointId, Difficulty, Save, Settings, StoryKey, WindowState } from '../engine/types'
 import { audioCue, audioSettings } from '@/lib/audio'
-import { checkReferences, parseSave } from '../lib/persistence/schema'
+import { checkReferences, MAX_SAVE_SIZE, parseSave } from '../lib/persistence/schema'
 import { readSession, writeSession } from '@/lib/persistence/storage'
 import { prepareOfflineEdition } from '../lib/offline'
 
 interface Game {
   ready: boolean
+  workspaceRevision: number
   save: Save
   chapter: Chapter | null
   library: Chapter[]
@@ -29,6 +39,7 @@ interface Game {
 }
 export const useGame = create<Game>(() => ({
   ready: false,
+  workspaceRevision: 0,
   save: freshSave(),
   chapter: null,
   library: [],
@@ -81,6 +92,13 @@ function rewind(s: Save, n: number): Save {
     notes: priorMap(s.notes),
     placements: priorMap(s.placements),
     replies: priorMap(s.replies),
+    story: Object.fromEntries(
+      CROSSINGS.filter((row) => row.chapter < n && s.story[row.id]).map((row) => [row.id, s.story[row.id]]),
+    ),
+    captionAltered: n > 1 && s.captionAltered,
+    checkpoints: Object.fromEntries(
+      Object.entries(s.checkpoints).filter(([id]) => CHECKPOINT_CHAPTER[id as CheckpointId] < n),
+    ),
     links: s.links.filter(([a, b]) => earlier(a) && earlier(b)),
     decisions,
     trust: decisionTrust(decisions),
@@ -98,6 +116,7 @@ async function installState(next: Save, write = true) {
     chapter: library[next.chapter - 1],
     unlockedChapters: next.maxChapter,
     ready: true,
+    workspaceRevision: token,
   })
   if (write) persist(next)
 }
@@ -145,6 +164,14 @@ export const actions = {
     const s = get().save
     if (Number.isInteger(n) && n >= 1 && n <= s.maxChapter) await installState(rewind(s, n))
   },
+  async forkTimeline(id: CheckpointId) {
+    const next = forkCheckpoint(get().save, id)
+    if (!next) return
+    await installState(next)
+    const { chapter, save: current } = get()
+    // A player may have answered the story decision from the completed case report.
+    if (chapter && finished(chapter, current)) save({ ...current, pendingSummary: chapter.n })
+  },
   async reset() {
     await installState({ ...freshSave(), settings: get().save.settings })
     useGame.setState({ notice: '' })
@@ -153,6 +180,21 @@ export const actions = {
     const s = get().save,
       a = artifact(id)
     if (a && accessible(a, s) && !s.seen.includes(id)) save({ ...s, seen: [...s.seen, id] })
+  },
+  revealCaptionRevision() {
+    const s = get().save
+    if (s.captionAltered || s.chapter !== 1 || !s.seen.includes('c01a03')) return
+    save({ ...s, captionAltered: true }, 'Family album · caption replaced while open')
+    audioCue('alert')
+  },
+  chooseCrossing(id: StoryKey, value: string) {
+    const s = get().save
+    const next = recordCrossing(s, id, value)
+    if (!next) return false
+    const receipt = pendingCrossing(s)?.options.find((option) => option.id === value)?.receipt
+    save(next, receipt)
+    audioCue('chapter')
+    return true
   },
   pin(id: string) {
     const s = get().save,
@@ -182,6 +224,8 @@ export const actions = {
     const result = evaluate(p, values, s, chapter)
     let next = result.save
     if (next !== s) {
+      if (result.ok && id === 'c12p09')
+        next = { ...next, checkpoints: rememberCheckpoint(s, 'finale').checkpoints }
       if (result.ok && !p.optional && finished(chapter, next) && !finished(chapter, s)) {
         next = { ...next, pendingSummary: chapter.n }
         if (chapter.n === 12) {
@@ -226,7 +270,7 @@ export const actions = {
   },
   async nextChapter() {
     const { save: s, chapter } = get()
-    if (!chapter || chapter.n >= 12 || !finished(chapter, s)) return
+    if (!chapter || chapter.n >= 12 || !finished(chapter, s) || pendingCrossing(s)) return
     const n = chapter.n + 1
     const lib = await loadThrough(Math.max(n, s.maxChapter))
     if (get().chapter !== chapter) return
@@ -268,7 +312,7 @@ export const actions = {
     return JSON.stringify({ format: 'ESCAPE.EXE', save: get().save }, null, 2)
   },
   async importSave(input: unknown) {
-    if (typeof input === 'string' && input.length > 2000000) throw new Error('Save file is too large.')
+    if (typeof input === 'string' && input.length > MAX_SAVE_SIZE) throw new Error('Save file is too large.')
     const s = parseSave(typeof input === 'string' ? JSON.parse(input) : input)
     await installState(s)
     useGame.setState({ notice: 'Save imported' })

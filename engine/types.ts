@@ -18,6 +18,20 @@ export type AppId = (typeof APP_IDS)[number]
 export type Difficulty = 'Story' | 'Investigator' | 'Nightmare'
 export type Mode = 'text' | 'select' | 'order' | 'multi' | 'link' | 'decision' | 'classify'
 
+export const STORY_OPTIONS = {
+  photo: ['family', 'press', 'sealed'],
+  witness: ['named', 'protected'],
+  echo: ['correct', 'provisional'],
+  transfer: ['retain', 'bindery', 'split'],
+} as const
+export type StoryKey = keyof typeof STORY_OPTIONS
+export type StoryChoices = { [K in StoryKey]?: (typeof STORY_OPTIONS)[K][number] }
+export type StoryCondition = {
+  [K in StoryKey]: { decision: K; value: NonNullable<StoryChoices[K]> }
+}[StoryKey]
+export const CHECKPOINT_IDS = ['photo', 'witness', 'echo', 'transfer', 'finale'] as const
+export type CheckpointId = (typeof CHECKPOINT_IDS)[number]
+
 export interface Artifact {
   id: string
   app: AppId
@@ -36,6 +50,7 @@ export interface Artifact {
   provenance?: string
   tags?: string[]
   frames?: string[]
+  when?: StoryCondition
 }
 
 export interface Puzzle {
@@ -90,9 +105,7 @@ export interface Settings {
   master: number
 }
 
-export interface Save {
-  version: 2
-  started: boolean
+export interface CampaignProgress {
   difficulty: Difficulty
   chapter: number
   maxChapter: number
@@ -108,6 +121,14 @@ export interface Save {
   replies: Record<string, string>
   links: [string, string][]
   placements: Record<string, string>
+  story: StoryChoices
+  captionAltered: boolean
+}
+
+export interface Save extends CampaignProgress {
+  version: 3
+  started: boolean
+  checkpoints: Partial<Record<CheckpointId, CampaignProgress>>
   achievements: string[]
   endings: string[]
   playtime: number

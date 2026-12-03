@@ -1,8 +1,11 @@
 import { accessible, available, evaluate, finished, freshSave, unique } from '../../engine/model'
-import { award, decideEnding } from '../../engine/rewards'
+import { award } from '../../engine/rewards'
+import { ENDINGS, decideEnding } from '../../engine/endings'
+import { DEFAULT_STORY, pendingCrossing, recordCrossing, rememberCheckpoint } from '../../engine/narrative'
+import type { EndingFamilyId } from '../../content/endings'
 import { fixtureAnswers } from '../../engine/validate'
 import { nightmareCheck } from '../../engine/variants'
-import type { Chapter, Difficulty, Save } from '../../engine/types'
+import type { Chapter, Difficulty, Save, StoryChoices } from '../../engine/types'
 
 export type Route = { trust: string; packet: string; accusation: string; fate: string; optional?: boolean }
 const base: Route = {
@@ -11,7 +14,7 @@ const base: Route = {
   accusation: 'Executive office',
   fate: 'Publish findings',
 }
-export const ROUTES: Record<string, Route> = {
+export const ROUTES: Record<EndingFamilyId, Route> = {
   truth: base,
   witness: { ...base, packet: 'Withhold package', fate: 'Seal testimony' },
   silence: { ...base, trust: 'Send the full archive', packet: 'Unfiltered bundle' },
@@ -19,8 +22,27 @@ export const ROUTES: Record<string, Route> = {
   'last-memory': { ...base, fate: 'Disable ORION' },
   guardian: { ...base, fate: 'Restrict ORION' },
   archivist: { ...base, fate: 'Deposit with archivist', optional: true },
+  bargain: { ...base, packet: 'Withhold package', fate: 'Negotiate safe passage' },
+  fracture: { ...base, fate: 'Release parallel dossiers' },
+  inheritance: { ...base, fate: 'Entrust Subject 07' },
 }
-export function simulate(chapters: Chapter[], route: Route, difficulty: Difficulty = 'Investigator') {
+
+export function storyRoute(ending: (typeof ENDINGS)[number]): StoryChoices {
+  const { custodian, witness } = ending
+  return {
+    photo: custodian === 'bindery' || custodian === 'split' ? 'sealed' : custodian,
+    witness,
+    echo: 'correct',
+    transfer: custodian === 'bindery' || custodian === 'split' ? custodian : 'retain',
+  }
+}
+
+export function simulate(
+  chapters: Chapter[],
+  route: Route,
+  difficulty: Difficulty = 'Investigator',
+  story: StoryChoices = { ...DEFAULT_STORY, echo: 'correct' },
+) {
   let s: Save = freshSave(difficulty, true)
   const choices: Record<string, string> = {
     c10p10: route.trust,
@@ -55,10 +77,19 @@ export function simulate(chapters: Chapter[], route: Route, difficulty: Difficul
       if (extra) answer.push(extra.answer)
       const result = evaluate(p, answer, s, c)
       if (!result.ok) throw new Error(p.id + ': ' + result.message)
-      s = result.save
+      s =
+        p.id === 'c12p09'
+          ? { ...result.save, checkpoints: rememberCheckpoint(s, 'finale').checkpoints }
+          : result.save
       pending.splice(pending.indexOf(p), 1)
     }
     if (!finished(c, s)) throw new Error('Unresolved chapter ' + c.n)
+    const crossing = pendingCrossing(s)
+    if (crossing) {
+      const result = recordCrossing(s, crossing.id, story[crossing.id] ?? DEFAULT_STORY[crossing.id])
+      if (!result) throw new Error('Unresolved story decision: ' + crossing.id)
+      s = result
+    }
   }
   const ending = decideEnding(s)
   return award({ ...s, ending, endings: [ending] }, chapters)

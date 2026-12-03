@@ -16,7 +16,8 @@ import type { Save } from '@/engine/types'
 import { CATALOG, COUNTS } from '@/content/catalog'
 import { NexusMark, pad, Wordmark } from './identity'
 
-export type PanelName = 'new' | 'chapters' | 'collection' | 'settings' | 'about' | 'privacy' | 'shortcuts'
+export type PanelName =
+  'new' | 'chapters' | 'collection' | 'timeline' | 'settings' | 'about' | 'privacy' | 'shortcuts'
 
 interface Props {
   save: Save
@@ -144,7 +145,7 @@ export function TitleScreen({ save, ready, storageIssue, open, onPlay, onDaily, 
             <span>Puzzles</span>
           </div>
           <div>
-            <b>07</b>
+            <b>100</b>
             <span>Endings</span>
           </div>
         </div>

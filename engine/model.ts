@@ -1,5 +1,6 @@
 import type { Artifact, Chapter, Difficulty, Puzzle, Save, Settings } from './types'
 import { nightmareCheck } from './variants'
+import { onStoryRoute } from './narrative'
 
 export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: false,
@@ -11,7 +12,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 export function freshSave(difficulty: Difficulty = 'Investigator', started = false): Save {
   return {
-    version: 2,
+    version: 3,
     started,
     difficulty,
     chapter: 1,
@@ -28,6 +29,9 @@ export function freshSave(difficulty: Difficulty = 'Investigator', started = fal
     replies: {},
     links: [],
     placements: {},
+    story: {},
+    captionAltered: false,
+    checkpoints: {},
     achievements: [],
     endings: [],
     playtime: 0,
@@ -44,7 +48,8 @@ export const normalize = (value: string) =>
     .toLocaleLowerCase('en')
     .replace(/\p{M}/gu, '')
     .replace(/[^\p{L}\p{N}]/gu, '')
-export const accessible = (a: Artifact, s: Save) => !a.gate || s.completed.includes(a.gate)
+export const accessible = (a: Artifact, s: Pick<Save, 'completed' | 'story'>) =>
+  onStoryRoute(a, s.story) && (!a.gate || s.completed.includes(a.gate))
 export const available = (p: Puzzle, s: Save) => p.needs.every((id) => s.completed.includes(id))
 export const finished = (c: Chapter, s: Save) =>
   c.puzzles.filter((p) => !p.optional).every((p) => s.completed.includes(p.id))

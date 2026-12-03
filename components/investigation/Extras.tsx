@@ -19,10 +19,14 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { Dialog } from '@/components/shell/Dialog'
-import { ACHIEVEMENTS, ENDINGS } from '@/engine/rewards'
+import { ACHIEVEMENTS } from '@/engine/rewards'
+import { ENDINGS, getEnding } from '@/engine/endings'
+import { CROSSINGS, onStoryRoute, pendingCrossing } from '@/engine/narrative'
 import { audioCue } from '@/lib/audio'
 import { actions, useGame } from '@/stores/game'
 import { challengeUrl, cleanSeed, dailyCase, todaySeed } from './daily'
+import { CrossingCard } from './Narrative'
+import { ClosingFileDetails, ClosingFileDownload } from './ClosingFile'
 import './investigation.css'
 
 const elapsed = (seconds: number) =>
@@ -32,16 +36,18 @@ const elapsed = (seconds: number) =>
       ? `${Math.floor(seconds / 60)}m ${String(Math.floor(seconds % 60)).padStart(2, '0')}s`
       : `${Math.max(0, Math.floor(seconds))}s`
 
-export function CampaignOverlay({ onHome }: { onHome?: () => void }) {
+export function CampaignOverlay({ onHome, onTimeline }: { onHome?: () => void; onTimeline: () => void }) {
   const save = useGame((s) => s.save)
   const library = useGame((s) => s.library)
   const [sharing, setSharing] = useState(false)
   const [advancing, setAdvancing] = useState(false)
   const chapter = library.find((c) => c.n === save.pendingSummary)
   if (!chapter) return null
-  const ending = chapter.n === 12 ? ENDINGS.find((e) => e.id === save.ending) : undefined
+  const ending = chapter.n === 12 ? getEnding(save.ending) : undefined
+  const pendingDecision = pendingCrossing(save)
   const total = chapter.puzzles.filter((p) => !p.optional).length
   const pins = chapter.artifacts.filter((a) => save.evidence.includes(a.id)).length
+  const availableExhibits = chapter.artifacts.filter((a) => onStoryRoute(a, save.story)).length
   const optional = chapter.puzzles.filter((p) => p.optional).filter((p) => save.completed.includes(p.id)).length
   const hints = chapter.puzzles.reduce((n, p) => n + (save.hints[p.id] ?? 0), 0)
   async function advance() {
@@ -59,33 +65,48 @@ export function CampaignOverlay({ onHome }: { onHome?: () => void }) {
         label={
           ending ? 'NEXUS / OUTCOME ARCHIVE' : `CHAPTER ${String(chapter.n).padStart(2, '0')} / RECONSTRUCTION`
         }
-        title={ending ? ending.title : 'Case resolved'}
+        title={ending ? ending.family.title : 'Case resolved'}
         close={() => actions.dismissSummary()}
       >
         <section className="inv-extra inv-outcome" data-testid="chapter-summary">
           <div className="inv-verdict-icon">{ending ? <Fingerprint size={29} /> : <FileCheck2 size={29} />}</div>
           <div className="inv-meta">
-            {ending
-              ? `Outcome ${String(ENDINGS.findIndex((e) => e.id === ending.id) + 1).padStart(2, '0')} of 07`
-              : 'Closing report'}
+            {ending ? `Outcome ${String(ending.number).padStart(3, '0')} of ${ENDINGS.length}` : 'Closing report'}
           </div>
-          <h3>{ending ? ending.description : chapter.title}</h3>
+          <h3 data-testid={ending ? 'ending-variant' : undefined}>{ending ? ending.title : chapter.title}</h3>
           <p>{ending ? ending.epilogue : chapter.outro}</p>
+          {!ending && <CrossingCard key={chapter.n} chapter={chapter.n} save={save} />}
           {ending && (
-            <details className="inv-details">
-              <summary>Your decision record</summary>
-              {['c10p10', 'c12p09', 'c12p10', 'c12p11'].map((id) => {
-                const choice = save.decisions[id]
-                const p = library.flatMap((c) => c.puzzles).find((task) => task.id === id)
-                return (
-                  choice && (
-                    <p key={id}>
-                      <b>{p?.title ?? 'Decision'}</b> · {choice}
-                    </p>
+            <>
+              <ClosingFileDetails id={ending.id} />
+              <details className="inv-details">
+                <summary>Your decision record</summary>
+                {CROSSINGS.map((scene) => {
+                  const choice = scene.options.find((option) => option.id === save.story[scene.id])
+                  return (
+                    choice && (
+                      <p key={scene.id}>
+                        <b>{scene.title}</b> · {choice.label}
+                      </p>
+                    )
                   )
-                )
-              })}
-            </details>
+                })}
+                {['c10p10', 'c12p09', 'c12p10', 'c12p11'].map((id) => {
+                  const choice = save.decisions[id]
+                  const p = library.flatMap((c) => c.puzzles).find((task) => task.id === id)
+                  return (
+                    choice && (
+                      <p key={id}>
+                        <b>{p?.title ?? 'Decision'}</b> · {choice}
+                      </p>
+                    )
+                  )
+                })}
+                {save.decisions.c12p11 === 'Entrust Subject 07' && save.story.echo !== 'correct' && (
+                  <p>The transfer stayed in review because the borrowed citation is still provisional.</p>
+                )}
+              </details>
+            </>
           )}
           <dl className="inv-stats">
             <div>
@@ -97,7 +118,7 @@ export function CampaignOverlay({ onHome }: { onHome?: () => void }) {
             <div>
               <dt>Records pinned</dt>
               <dd>
-                {pins}/{chapter.artifacts.length}
+                {pins}/{availableExhibits}
               </dd>
             </div>
             <div>
@@ -129,12 +150,27 @@ export function CampaignOverlay({ onHome }: { onHome?: () => void }) {
                 type="button"
                 data-testid="advance-chapter"
                 className="inv-primary"
-                disabled={advancing}
+                disabled={advancing || !!pendingDecision}
                 onClick={() => void advance()}
               >
                 {advancing ? 'Opening case…' : 'Open next chapter'}
                 <ArrowRight size={15} />
               </button>
+            )}
+            {ending && (
+              <>
+                <ClosingFileDownload id={ending.id} className="inv-secondary" />
+                {Object.keys(save.checkpoints).length > 0 && (
+                  <button
+                    type="button"
+                    className="inv-quiet"
+                    data-testid="open-ending-timeline"
+                    onClick={onTimeline}
+                  >
+                    Open timeline
+                  </button>
+                )}
+              </>
             )}
             <button
               type="button"
@@ -618,11 +654,13 @@ export function ShareCard({ onClose, daily }: { onClose: () => void; daily?: Dai
   const [status, setStatus] = useState('')
   const card = useRef<HTMLDivElement>(null)
   const found = daily?.found ?? save.evidence.length
-  const total = daily?.total ?? library.reduce((a, c) => a + c.artifacts.length, 0)
+  const total =
+    daily?.total ??
+    library.reduce((a, c) => a + c.artifacts.filter((item) => onStoryRoute(item, save.story)).length, 0)
   const seed =
     daily?.seed ??
     `case-${String(save.chapter).padStart(2, '0')}-${save.completed.length.toString(36)}-${found.toString(36)}`
-  const endingIndex = ENDINGS.findIndex((e) => e.id === save.ending)
+  const ending = getEnding(save.ending)
   const finished = chapter?.puzzles.filter((p) => !p.optional).every((p) => save.completed.includes(p.id))
   const earned = save.achievements.filter((id) => ACHIEVEMENTS.some((a) => a.id === id)).length
   const report: Report = {
@@ -647,8 +685,8 @@ export function ShareCard({ onClose, daily }: { onClose: () => void; daily?: Dai
     badges: daily ? '1 dispatch' : String(earned),
     outcome: daily
       ? 'Classification / verified'
-      : endingIndex >= 0
-        ? `Classification / ${String.fromCharCode(65 + endingIndex)}`
+      : ending
+        ? `Outcome ${String(ending.number).padStart(3, '0')}/${ENDINGS.length}`
         : 'Classification / field report',
     url: challengeUrl(seed),
     seed,

@@ -179,6 +179,16 @@ const chapter: Chapter = {
       hidden: true,
       gate: 'c06p08',
     },
+    {
+      id: 'c06a15',
+      app: 'orion',
+      title: 'Replay source · investigator’s own line',
+      by: 'ORION / dependency trace',
+      stamp: 'Pier Room · new citation while connected',
+      gate: 'c06p08',
+      body: 'DISPLAYED CORROBORATION: “The ink on the print fixes the opening night to 14 August 2021.” Source names: human investigator, archive digest. Confidence: high.\n\nExpand archive digest → NEXUS finding, case 01. Export annotations → same NEXUS finding, case 01. The digest adds a second citation without adding a second observation. Your line now appears under the reconstruction’s header.',
+      provenance: 'Live ORION provenance trace of your archived finding',
+    },
   ],
   puzzles: [
     {

@@ -20,6 +20,7 @@ import {
 import Graph from '@/components/investigation/EvidenceGraph'
 import type { Collected } from './board-types'
 import { actions, useGame } from '@/stores/game'
+import { accessible } from '@/engine/model'
 import { appNames, type InvestigationProps } from './Investigation'
 
 const phases = ['Before the incident', 'During the incident', 'After the incident']
@@ -175,7 +176,7 @@ export default function EvidenceBoard({ openApp, focusId }: Pick<InvestigationPr
   const unpinned = save.seen
     .filter((id) => !save.evidence.includes(id))
     .flatMap((id) => indexed.get(id) ?? [])
-    .filter((a) => (!a.gate || save.completed.includes(a.gate)) && (!a.deleted || save.restored.includes(a.id)))
+    .filter((a) => accessible(a, save) && (!a.deleted || save.restored.includes(a.id)))
   const goTo = (id: string) => {
     setSelected(id)
     if (!visible.some((a) => a.id === id)) {

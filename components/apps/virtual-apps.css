@@ -25,6 +25,66 @@
   font-size: 0.875rem;
   text-align: left;
 }
+.nxv-caption-watch {
+  margin-block: 0.8rem;
+  border: 1px solid var(--v-line);
+  border-inline-start: 3px solid var(--v-accent);
+  background: var(--v-field);
+}
+.nxv-caption-watch[data-revised='true'] {
+  border-inline-start-color: var(--v-gold);
+}
+.nxv-caption-current,
+.nxv-caption-watch details {
+  padding: 0.55rem 0.8rem;
+}
+.nxv-caption-current small {
+  display: block;
+  color: var(--v-accent);
+  font: 600 0.7rem var(--v-mono);
+}
+.nxv-caption-watch[data-revised='true'] small {
+  color: var(--v-gold);
+}
+.nxv-caption-current strong {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 1.07rem;
+}
+.nxv-caption-watch details {
+  border-top: 1px solid var(--v-line);
+}
+.nxv-caption-watch summary {
+  cursor: pointer;
+  color: var(--v-accent);
+}
+.nxv-caption-watch dl,
+.nxv-caption-watch dd {
+  margin: 0.4rem 0;
+}
+.nxv-caption-watch dt {
+  color: var(--v-dim);
+  font: 0.75rem var(--v-mono);
+}
+.nxv-alignment .nxv-compares {
+  margin-block: 0.85rem;
+}
+.nxv-alignment .nxv-compares > section {
+  min-width: 0;
+}
+.nxv-alignment h3 {
+  color: var(--v-accent);
+  margin-bottom: 0.3rem;
+}
+.nxv-alignment-times {
+  font: 0.8rem var(--v-mono);
+  margin-block: 0.75rem;
+}
+@container (max-width: 470px) {
+  .nxv-alignment .nxv-compares.double {
+    grid-template-columns: 1fr;
+  }
+}
 .nxv *,
 .nxv *::before,
 .nxv *::after {
