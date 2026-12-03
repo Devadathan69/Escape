@@ -26,20 +26,20 @@ export const CROSSINGS: Crossing[] = [
     incoming: 'Family album · revision retained',
     title: 'Who gets the print?',
     message:
-      '“I’m on the steps beside him.” Emma asks for the stamped scan as the album replaces its caption. Mara can use a cropped copy to draw a response. The folio can hold both versions privately.',
+      '“I’m on the steps beside him.” Anu asks for the stamped scan as the album replaces its caption. Fathima can use a cropped copy to draw a response. The folio can hold both versions privately.',
     options: [
       {
         id: 'family',
-        label: 'Send Emma the stamped scan',
+        label: 'Send Anu the stamped scan',
         detail: 'Give the person in the picture a copy she can authenticate.',
         receipt:
-          'Emma lays the scan beside the original sleeve. She asks you to keep her name off the public copy.',
+          'Anu lays the scan beside the original sleeve. She asks you to keep her name off the public copy.',
       },
       {
         id: 'press',
-        label: 'Let Mara publish a cropped copy',
+        label: 'Let Fathima publish a cropped copy',
         detail: 'Invite a response with the faces covered and the original border intact.',
-        receipt: 'Mara publishes the border. An Asterion correction arrives while the ink is still wet.',
+        receipt: 'Fathima publishes the border. Varsha Records issues a correction before the ink dries.',
       },
       {
         id: 'sealed',
@@ -53,22 +53,22 @@ export const CROSSINGS: Crossing[] = [
     id: 'witness',
     chapter: 3,
     after: 'c03p08',
-    incoming: 'Eastgate · porter’s statement',
+    incoming: 'Lower Junction · dispatcher’s statement',
     title: 'Whose name goes on the record?',
     message:
-      'Ora can identify the export by a scratch across the viewer. She will sign the statement if you need someone to defend it in person. A sealed attribution keeps her name inside the evidence envelope.',
+      'Bindu can identify the export by a scratch across the viewer. She will sign the statement if you need someone to defend it in person. A sealed attribution keeps her name inside the evidence envelope.',
     options: [
       {
         id: 'named',
-        label: 'File Ora’s signed testimony',
+        label: 'File Bindu’s signed testimony',
         detail: 'Record her consent and leave the statement open to a challenge.',
-        receipt: 'Ora leaves her signature on the copy. “If they ask me twice, I’ll tell them twice.”',
+        receipt: 'Bindu leaves her signature on the copy. “If they ask me twice, I’ll tell them twice.”',
       },
       {
         id: 'protected',
         label: 'Seal the witness’s name',
         detail: 'Keep the observable details in circulation under a protected witness number.',
-        receipt: 'Ora writes W-03 on the outside of the envelope and pushes it back across the desk.',
+        receipt: 'Bindu writes W-03 on the outside of the envelope and pushes it back across the desk.',
       },
     ],
   },
@@ -79,7 +79,7 @@ export const CROSSINGS: Crossing[] = [
     incoming: 'ORION · source challenge',
     title: 'Your report answers you',
     message:
-      'ORION quotes your finding about the first photograph as corroboration. The cited account is a copy of your own evaluation. The system asks you to file a correction before the quote travels further.',
+      'ORION replays your finding in a voice it labels as yours, then files it as a second witness to the same claim. That voice was generated from the words you typed. The export is waiting for you to approve it.',
     options: [
       {
         id: 'correct',
@@ -102,7 +102,7 @@ export const CROSSINGS: Crossing[] = [
     incoming: 'Blackout · custodian response due',
     title: 'The archive has one live copy',
     message:
-      'A restoration request bearing your desk number is already queued. The screen goes quiet before identifying who sent it. Keep the evidence with its present custodian, lodge a municipal deposit, or split the archive between two readers before reconnecting.',
+      'A restoration request bearing your desk number is already queued. The screen goes quiet before identifying who sent it. Keep the evidence with its present custodian, lodge a reading room deposit, or split the archive between two readers before reconnecting.',
     options: [
       {
         id: 'retain',
@@ -112,9 +112,9 @@ export const CROSSINGS: Crossing[] = [
       },
       {
         id: 'bindery',
-        label: 'Deposit at the municipal bindery',
-        detail: 'Put the sealed original under an independent city register.',
-        receipt: 'June Pike stamps your counterfoil before the replacement request can complete.',
+        label: 'Deposit at the Janatha Reading Room',
+        detail: 'Put the sealed original under the reading room’s independent accession register.',
+        receipt: 'Jaya George stamps your counterfoil before the replacement request can complete.',
       },
       {
         id: 'split',
@@ -143,7 +143,7 @@ export const CHECKPOINT_CHAPTER: Record<CheckpointId, number> = {
 
 export const CHECKPOINT_LABEL: Record<CheckpointId, string> = {
   photo: 'The amended photograph',
-  witness: 'Ora’s deposition',
+  witness: 'Bindu’s deposition',
   echo: 'The borrowed conclusion',
   transfer: 'Emergency custody',
   finale: 'The disclosure desk',

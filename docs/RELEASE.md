@@ -1,5 +1,9 @@
 # ESCAPE.EXE releases
 
+## 1.2.0 - House No. 17
+
+The full campaign now takes place in Mazhakkunnu, a fictional town in Idukki. Nikhil’s disappearance leads through a house survey, depot camera reels, a relief ledger and ORION’s version of the records. The new recordings have readable transcripts. The campaign retains 12 chapters, 121 required findings, 12 optional leads, 100 outcomes and five timeline checkpoints. Existing progress can open the updated campaign.
+
 ## 1.1.0 — Branching investigations
 
 **December 3, 2026.** The 12-chapter campaign now has 100 written outcomes across ten finales. Early choices change who holds the evidence, which records arrive later, and whether the final testimony can name its witness. The Gallery retains a live caption revision, the Eastgate viewer can file a clock comparison, and ORION cites a finding from your own Casebook.

@@ -228,9 +228,9 @@ export function Desktop({ home, panel, daily, blocked }: Props) {
           >
             {unread ? <BellDot size={17} /> : <Bell size={17} />}
           </button>
-          <span className="nx-clock" title="Greyhaven workstation time">
+          <span className="nx-clock" title="Mazhakkunnu workstation time">
             {clock(save.playtime)}
-            <small> GHT</small>
+            <small> IST</small>
           </span>
         </div>
       </header>
@@ -263,7 +263,7 @@ export function Desktop({ home, panel, daily, blocked }: Props) {
           ))}
         </div>
         <div className="nx-wallpaper-caption" aria-hidden="true">
-          <span>GREYHAVEN / {stage.toUpperCase()}</span>
+          <span>MAZHAKKUNNU / {stage.toUpperCase()}</span>
           <strong>{chapter?.device || 'Research workstation'}</strong>
         </div>
         <AnimatePresence initial={false}>
@@ -434,7 +434,7 @@ export function Desktop({ home, panel, daily, blocked }: Props) {
             </div>
             {messages.map((m, i) => (
               <div className="nx-notice" key={`${m.stamp}/${i}`}>
-                <span>{m.stamp} GHT</span>
+                <span>{m.stamp} IST</span>
                 <p>{m.text}</p>
               </div>
             ))}

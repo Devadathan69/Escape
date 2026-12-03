@@ -69,7 +69,7 @@ function NewCase({ save, start }: { save: Save; start: Props['start'] }) {
         </span>
         <div>
           <strong>The Vanishing</strong>
-          <p>Dr. Adrian Vale has disappeared. His final message is still on his workstation.</p>
+          <p>Nikhil Soman has disappeared. His final message is still on his workstation.</p>
         </div>
       </div>
       <fieldset className="nx-mode-list">
@@ -487,12 +487,12 @@ export function Panels({ panel, close, start, enter, home, share, timeline, fork
           <Monitor size={27} className="nx-accent" />
           <h3>ESCAPE.EXE</h3>
           <p>
-            A psychological mystery set in Greyhaven. Every case file, character, surveillance frame and sound
+            A psychological mystery set in Mazhakkunnu. Every case file, character, surveillance frame and sound
             belongs to the fictional NEXUS OS investigation.
           </p>
           <h3>Design and production</h3>
           <p>
-            The ESCAPE project. Original case writing, procedural Greyhaven artwork and synthesized audio were
+            The ESCAPE project. Original case writing, procedural Mazhakkunnu artwork and synthesized audio were
             created for the game. Interface icons are from Lucide.
           </p>
           <p>Built with React, Next.js and TypeScript.</p>

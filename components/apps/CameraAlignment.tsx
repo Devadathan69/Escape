@@ -76,11 +76,11 @@ export function CameraAlignment({
   const reference = timeAt(right)
   const file = () => {
     if (!left.includes('catches') || !right.includes('catches')) {
-      setMessage('Find the instant Ora catches the umbrella in both feeds.')
+      setMessage('Find the instant Bindu catches the umbrella in both feeds.')
       return
     }
     if (corrected !== reference) {
-      setMessage('Shift the lobby clock until its time matches the city reference at the catch.')
+      setMessage('Shift the lobby clock until its time matches the panchayat reference at the catch.')
       return
     }
     setMessage(actions.submit('c03p02', ['C2 runs two minutes fast; subtract two']).message)
@@ -88,10 +88,11 @@ export function CameraAlignment({
   return (
     <article className="nxv-sheet nxv-alignment">
       <header className="nxv-record-head">
-        <div className="nxv-eyebrow">Eastgate / two-camera review</div>
+        <div className="nxv-eyebrow">Lower Junction / two-camera review</div>
         <h2>Align the camera clocks</h2>
         <p>
-          Scrub both reels to the same umbrella catch, then align the corrected lobby time with the city clock.
+          Scrub both reels to the same umbrella catch, then align the corrected lobby time with the panchayat
+          clock.
         </p>
       </header>
       <div className="nxv-compares double">

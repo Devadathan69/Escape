@@ -259,7 +259,7 @@ textarea:focus-visible,
   pointer-events: none;
 }
 .nx-hero-plate {
-  background: url('/assets/shell/greyhaven-plate.webp') center 49% / cover no-repeat;
+  background: url('/assets/shell/house-17.webp') center 49% / cover no-repeat;
 }
 .nx-hero-shade {
   z-index: -1;
@@ -298,6 +298,13 @@ textarea:focus-visible,
   max-width: 100%;
   height: auto;
   overflow: visible;
+}
+.nx-edition {
+  display: block;
+  margin-top: 17px;
+  color: #ebbd86;
+  font: 500 clamp(23px, 3vw, 41px) / 1.2 var(--nx-sans);
+  letter-spacing: -0.025em;
 }
 .nx-tagline {
   margin: 0;
@@ -1083,7 +1090,7 @@ textarea:focus-visible,
   z-index: -2;
   background:
     linear-gradient(110deg, #17241fc9, #30463e44 55%, #14211b99),
-    url('/assets/shell/greyhaven-plate.webp') center 49% / cover no-repeat;
+    url('/assets/shell/house-17.webp') center 49% / cover no-repeat;
 }
 .nx-desktop[data-stage='corporate'] .nx-wallpaper {
   filter: hue-rotate(29deg) saturate(0.75);

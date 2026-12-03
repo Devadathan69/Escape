@@ -66,7 +66,9 @@ export function BranchMessages({
   save: Save
   openApp: (app: AppId, id?: string) => void
 }) {
-  const records = chapter.artifacts.filter((a) => (a.when || a.id === 'c06a15') && accessible(a, save))
+  const records = chapter.artifacts.filter(
+    (a) => (a.when || chapter.featured?.includes(a.id)) && accessible(a, save),
+  )
   if (!records.length) return null
   return (
     <aside className="inv-transmissions" aria-label="Incoming records">

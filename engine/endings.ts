@@ -4,10 +4,10 @@ import type { Save } from './types'
 
 export { ENDING_FAMILIES }
 export const CUSTODIANS = {
-  family: 'Emma Vale',
-  press: 'Mara Chen',
+  family: 'Anu Soman',
+  press: 'Fathima Basheer',
   sealed: 'The investigator’s folio',
-  bindery: 'Greyhaven Municipal Bindery',
+  bindery: 'Janatha Reading Room',
   split: 'Two independent readers',
 } as const
 
@@ -61,7 +61,7 @@ export function endingFamily(s: Save): EndingFamilyId {
   const { c12p09: packet, c12p10: accusation, c12p11: fate } = s.decisions
   const independent = new Set(s.links.flat().map((id) => id.slice(0, 3))).size >= 4
   const corroborated = independent && s.trust.emma > 0 && accusation === 'Executive office'
-  if (accusation === 'Noah Reed') return 'false-verdict'
+  if (accusation === 'Biju Thomas') return 'false-verdict'
   if (fate === 'Seal testimony' && packet !== 'Unfiltered bundle' && s.trust.emma > 0) return 'witness'
   if (fate === 'Negotiate safe passage' && corroborated && packet !== 'Unfiltered bundle') return 'bargain'
   if (!corroborated || packet !== 'Verified extracts') return 'silence'
@@ -88,12 +88,12 @@ export function continuationFile(id: EndingId) {
   return {
     format: 'ESCAPE.EXE/CLOSING-FILE',
     version: 1,
-    case: 'greyhaven',
+    case: 'house-no-17',
     outcome: outcome.id,
     verdict: outcome.family.id,
     orion: outcome.family.orion,
     custodian: outcome.custodian,
-    testimony: outcome.witness === 'named' ? 'Ora Lane' : 'W-03',
+    testimony: outcome.witness === 'named' ? 'Bindu Varghese' : 'W-03',
     firstLead: outcome.nextLead,
   } as const
 }

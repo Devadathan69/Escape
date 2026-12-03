@@ -32,7 +32,7 @@ const milestones: [string, string, string, (s: Save, chapters: Chapter[]) => boo
   [
     'contradiction-hunter',
     'Contradiction Hunter',
-    'Resolve the Pier Room contradiction matrix.',
+    'Resolve the Relief Camp Hall contradiction matrix.',
     (s) => s.completed.includes('c06p03'),
   ],
   [
@@ -93,7 +93,12 @@ const milestones: [string, string, string, (s: Save, chapters: Chapter[]) => boo
     'Resolve all twelve optional investigations.',
     (s) => s.completed.filter((id) => /^c\d\dx$/.test(id)).length === 12,
   ],
-  ['carbon-copy', 'Carbon Copy', 'Pin the porter’s signed Eastgate slip.', (s) => s.evidence.includes('c03a12')],
+  [
+    'carbon-copy',
+    'Carbon Copy',
+    'Pin the porter’s signed Lower Junction slip.',
+    (s) => s.evidence.includes('c03a12'),
+  ],
   ['first-thread', 'First Thread', 'Make an evidence-board connection.', (s) => s.links.length > 0],
   [
     'margin-note',
@@ -120,7 +125,7 @@ const milestones: [string, string, string, (s: Save, chapters: Chapter[]) => boo
   [
     'other-side',
     'The Other Side',
-    'Revisit the observatory photograph in the trial archive.',
+    'Revisit the House No. 17 photograph in the trial archive.',
     (s) => s.completed.includes('c10p07'),
   ],
   [

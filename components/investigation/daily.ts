@@ -67,7 +67,7 @@ export function dailyCase(raw: string): DailyCase {
     file = {
       slug: 'lantern',
       title: 'The Lantern Transfer',
-      site: 'Greyhaven ferry archive',
+      site: 'Mazhakkunnu ferry archive',
       brief:
         'Three crates reached the river platform. The manifest sends all three inland, but a hand-painted lantern has turned up on the island. Reconstruct its crossing before the ferryman closes his ledger.',
       records: [
@@ -290,7 +290,7 @@ export function dailyCase(raw: string): DailyCase {
     file = {
       slug: 'signal',
       title: 'A Voice Before Dawn',
-      site: 'Greyhaven community radio',
+      site: 'Mazhakkunnu community radio',
       brief:
         'A producer logged three dawn broadcasts. One was a field recording, another a studio rehearsal, and the third a rebroadcast. The local station wants the first genuine harbour report.',
       records: [

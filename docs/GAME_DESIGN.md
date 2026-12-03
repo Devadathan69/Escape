@@ -2,7 +2,7 @@
 
 ## What the investigator does
 
-Greyhaven builds records faster than its citizens can check them. ESCAPE.EXE gives the player enough time and enough original material to check one claim at a time. Each case opens on a new device and a practical question. A good finding names its sources and acknowledges the limits of their observations.
+House No. 17 takes place in Mazhakkunnu, a fictional hill town in Idukki. A monsoon outage frames the search for Nikhil Soman. The panchayat counter copy, last-bus footage and family records let the player check one claim at a time. Each case opens on a new device and a practical question.
 
 1. Open a Casebook lead or inspect a record directly through an app.
 2. Read the artifact, its metadata and any preserved editions, images or transcript.
@@ -23,7 +23,7 @@ Each chapter offers parallel leads. Reaching roughly the middle of a case advanc
 | Archive and ORION reader | Compare preserved editions, review the origin of a claim and inspect instructions. |
 | Casebook and Evidence Board | Select an available lead, cite evidence, manage notes and record a deduction. |
 
-The desktop’s visual vocabulary comes from Greyhaven’s bindery and observatory. Paper edges, marginal marks and damaged registrations carry meaning throughout the campaign. The opening photograph is recognisable when it returns much later. Sound marks a filed finding, a chapter change or the end of a case and starts after interaction.
+The opening photo, the lamp in the upper window and two taps on a glass connect several devices. Sasi’s digressions and the reading room’s unreliable inverter give the characters room to be funny. A throwaway part of Sasi’s voice note can become evidence. Audio playback and its transcripts carry the same clues.
 
 ## Difficulty and feedback
 

@@ -67,7 +67,7 @@ export function TitleScreen({ save, ready, storageIssue, open, onPlay, onDaily, 
         <div
           className="nx-hero-plate"
           role="img"
-          aria-label="A single radio dish rises above Greyhaven’s forested ridgeline. A few windows in the observatory are still lit."
+          aria-label="A rain-dark lane in the Idukki hills. One upstairs window glows in a tiled house during the blackout."
         />
         <div className="nx-hero-shade" aria-hidden="true" />
         <div className="nx-hero-registration" aria-hidden="true">
@@ -78,16 +78,17 @@ export function TitleScreen({ save, ready, storageIssue, open, onPlay, onDaily, 
         </div>
         <div className="nx-hero-inner">
           <div className="nx-eyebrow nx-genre">
-            <span className="nx-dashes" aria-hidden="true" /> A desktop mystery
+            <span className="nx-dashes" aria-hidden="true" /> Mazhakkunnu, Idukki
           </div>
           <h1 id="game-title">
             <span className="nx-sr">ESCAPE.EXE</span>
             <Wordmark />
+            <span className="nx-edition">House No. 17</span>
           </h1>
           <p className="nx-tagline">
-            Every file is a clue. Every message is a lie.
+            Your brother’s phone sends a message after he goes missing.
             <br />
-            <strong>Nothing is what it seems.</strong>
+            <strong>“Don’t come home. I’m there.”</strong>
           </p>
           <div className="nx-title-actions">
             <button
@@ -111,8 +112,8 @@ export function TitleScreen({ save, ready, storageIssue, open, onPlay, onDaily, 
           )}
         </div>
         <div className="nx-plate-caption">
-          <span className="nx-finder-dot" /> <span>GREYHAVEN OBSERVATORY</span>
-          <small>FIELD ARCHIVE &nbsp;/&nbsp; PLATE 017</small>
+          <span className="nx-finder-dot" /> <span lang="ml">വീട്ടുനമ്പർ 17</span>
+          <small>WARD 05 &nbsp;/&nbsp; 22:13 IST</small>
         </div>
       </section>
 

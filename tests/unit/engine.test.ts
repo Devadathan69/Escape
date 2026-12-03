@@ -35,7 +35,7 @@ describe('campaign integrity', () => {
   })
   it('normalizes dates, capitalization, typography and whitespace without fuzzy guessing', () => {
     expect(normalize(' 14/08/2021 ')).toBe(normalize('14-08-2021'))
-    expect(normalize('ÉmMa Vale')).toBe('emmavale')
+    expect(normalize('ÁnU Soman')).toBe('anusoman')
     const task = chapters[0].puzzles.find((p) => p.id === 'c01p03')!
     expect(matches(task, ['14.08.2021'])).toBe(true)
     expect(matches(task, ['14082020'])).toBe(false)
@@ -95,7 +95,7 @@ describe('dispositions and collection', () => {
       expect(new Set(ENDINGS.map((ending) => ending[field])).size).toBe(100)
     expect(continuationFile('guardian.press.named')).toMatchObject({
       custodian: 'press',
-      testimony: 'Ora Lane',
+      testimony: 'Bindu Varghese',
       orion: 'restricted',
     })
     expect(continuationFile('guardian.press.protected').testimony).toBe('W-03')
@@ -206,6 +206,16 @@ describe('local save files', () => {
     expect(s.completed).toEqual(full.completed)
     expect(s.checkpoints).toEqual({})
     expect(() => checkReferences(s, chapters)).not.toThrow()
+  })
+  it('reads the earlier name of the accused and keeps the ending on file', () => {
+    const previous = simulate(chapters, ROUTES['false-verdict'])
+    const updated = parseSave({
+      ...previous,
+      decisions: { ...previous.decisions, c12p10: 'Noah Reed' },
+    })
+    expect(updated.decisions.c12p10).toBe('Biju Thomas')
+    expect(updated.ending).toBe(previous.ending)
+    expect(() => checkReferences(updated, chapters)).not.toThrow()
   })
   it('rejects unknown versions, polluted record keys, nonexistent references and incomplete decisions', () => {
     expect(() => parseSave({ ...full, version: 99 })).toThrow()

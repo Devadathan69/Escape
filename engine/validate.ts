@@ -29,6 +29,9 @@ export function validateContent(chapters: Chapter[]): string[] {
     if (mandatory.length !== COUNTS[index]) issues.push(prefix + ': mandatory count is ' + mandatory.length)
     if (!c.puzzles.some((p) => p.id === prefix + 'x' && p.optional))
       issues.push(prefix + ': missing optional branch')
+    for (const id of c.featured ?? []) {
+      if (!c.artifacts.some((a) => a.id === id)) issues.push(prefix + ': unknown featured record ' + id)
+    }
     for (const a of c.artifacts) {
       if (
         !a.id.startsWith(prefix) ||

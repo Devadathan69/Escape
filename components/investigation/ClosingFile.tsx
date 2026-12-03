@@ -1,7 +1,33 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { ArrowDownToLine } from 'lucide-react'
 import { continuationFile, CUSTODIANS, type EndingId } from '@/engine/endings'
+import { useGame } from '@/stores/game'
+
+function ArchivistCassette() {
+  const audio = useRef<HTMLAudioElement>(null)
+  const volume = useGame((state) => state.save.settings.master)
+  useEffect(() => {
+    if (audio.current) audio.current.volume = volume / 100
+  }, [volume])
+
+  return (
+    <details className="inv-details inv-cassette" data-testid="archivist-cassette">
+      <summary>The cassette from 2004</summary>
+      <p>The accession seal predates ORION. A voice on the tape answers to yours.</p>
+      <audio
+        ref={audio}
+        controls
+        preload="none"
+        src="/assets/apps/voice/archivist-cassette.mp3"
+        aria-label="Old cassette"
+      />
+      <p lang="ml">വീട്ടിലേക്ക് വരല്ലേ. ഞാനവിടെയുണ്ട്.</p>
+      <p>“Don’t come home. I’m there.” Two taps. Tape stops.</p>
+    </details>
+  )
+}
 
 export function downloadClosingFile(id: EndingId) {
   const file = continuationFile(id)
@@ -31,6 +57,7 @@ export function ClosingFileDetails({ id, ...props }: { id: EndingId; className?:
         <b>The next lead</b>
         <p>{file.firstLead}</p>
       </div>
+      {file.verdict === 'archivist' && <ArchivistCassette />}
     </section>
   )
 }

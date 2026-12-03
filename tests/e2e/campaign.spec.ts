@@ -32,9 +32,9 @@ async function collect(page: Page, a: Artifact) {
   if (!(await pin.textContent())?.includes('Pinned')) await pin.click()
   await expect(pin).toContainText(/pinned/i)
   if (a.id === 'c01a03') {
-    await expect(front.getByTestId('live-caption')).toContainText('Adrian Vale, alone.')
+    await expect(front.getByTestId('live-caption')).toContainText('No residence at this address.')
     await front.getByText('Caption revision history', { exact: true }).click()
-    await expect(front.getByText('Summer at Northbank', { exact: true })).toBeVisible()
+    await expect(front.getByText('Our house, Ward Five', { exact: true })).toBeVisible()
   }
   await front.getByRole('button', { name: /^Close / }).click()
 }
@@ -58,7 +58,7 @@ async function alignCameras(page: Page) {
   const cameras = page.getByTestId('window-cctv')
   await cameras.getByRole('button', { name: 'Compare camera clocks' }).click()
   await cameras.getByRole('button', { name: 'File clock correction' }).click()
-  await expect(cameras.getByText('Find the instant Ora catches the umbrella in both feeds.')).toBeVisible()
+  await expect(cameras.getByText('Find the instant Bindu catches the umbrella in both feeds.')).toBeVisible()
   await cameras.getByRole('button', { name: 'Next C2 lobby frame' }).click()
   await cameras.getByRole('button', { name: 'Previous C4 east frame' }).click()
   const offset = cameras.getByRole('slider', { name: 'C2 clock adjustment in minutes' })
@@ -86,6 +86,16 @@ for (const completionist of [false, true])
       page.on('pageerror', (e) => errors.push(e.message))
       await enter(page, completionist)
       const book = page.getByTestId('window-casebook')
+      if (!completionist) {
+        await book.getByTestId('transmission-c01a16').click()
+        const audio = page.getByTestId('window-audio')
+        await expect(audio.getByTestId('pin-c01a16')).toBeVisible()
+        await audio.getByRole('button', { name: 'Play recording' }).click()
+        await expect
+          .poll(() => audio.locator('audio').evaluate((player) => (player as HTMLAudioElement).currentTime))
+          .toBeGreaterThan(0)
+        await audio.getByRole('button', { name: 'Close Audio Player', exact: true }).click()
+      }
       for (const c of campaign) {
         await test.step('Resolve case ' + c.n + ' · ' + c.title, async () => {
           if (c.n === 3) {
@@ -119,6 +129,13 @@ for (const completionist of [false, true])
               if (index !== remaining.length - 1) {
                 await expect(book.getByTestId('puzzle-complete')).toBeVisible()
                 await book.getByRole('button', { name: 'Return to open leads' }).click()
+                if (!completionist && p.id === 'c03p06') {
+                  await book.getByTestId('transmission-c03a19').click()
+                  const camera = page.getByTestId('window-cctv')
+                  await camera.getByRole('button', { name: 'Next frame' }).click()
+                  await expect(camera.locator('.nxv-frame-caption')).toContainText('patched coat')
+                  await camera.getByRole('button', { name: 'Close CCTV Viewer' }).click()
+                }
               }
             })
           }
@@ -140,7 +157,12 @@ for (const completionist of [false, true])
             await expect(summary.getByTestId('ending-variant')).toHaveText(
               completionist ? 'Unsigned Relay' : 'Counterfoil 20',
             )
-            if (completionist) await summary.getByTestId('finish-campaign').click()
+            if (completionist) {
+              const tape = summary.getByTestId('archivist-cassette')
+              await tape.getByText('The cassette from 2004', { exact: true }).click()
+              await expect(tape.getByLabel('Old cassette')).toBeVisible()
+              await summary.getByTestId('finish-campaign').click()
+            }
           }
         })
       }
@@ -148,7 +170,12 @@ for (const completionist of [false, true])
         const download = page.waitForEvent('download')
         await page.getByTestId('download-closing-file').click()
         const closingFile = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
-        expect(closingFile).toMatchObject({ verdict: 'truth', custodian: 'bindery', testimony: 'Ora Lane' })
+        expect(closingFile).toMatchObject({
+          case: 'house-no-17',
+          verdict: 'truth',
+          custodian: 'bindery',
+          testimony: 'Bindu Varghese',
+        })
         await page.getByTestId('open-ending-timeline').click()
         await page.getByTestId('fork-finale').click()
         await page.getByTestId('confirm-fork').click()

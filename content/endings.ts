@@ -66,7 +66,7 @@ export const ENDING_FAMILIES = [
   {
     id: 'fracture',
     title: 'The Fracture',
-    description: 'Two public dossiers force Greyhaven to examine their disagreements.',
+    description: 'Two public dossiers force Mazhakkunnu to examine their disagreements.',
     orion: 'contested',
   },
   {
@@ -82,27 +82,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   truth: [
     [
       'The Steps',
-      'Emma brings the album to the inquiry in a grocery bag. Ora signs beside the photographed seam and a clerk enters the print as the first authenticated exhibit. Outside, someone has painted both children back into the enlarged photograph.',
-      'Emma receives a thank-you card written in the other child’s handwriting.',
+      'Anu carries the print to the ward office in a rice bag. Bindu signs beside the original household entry. The clerk reopens eleven claims, beginning with No. 17. By evening Nikhil has sent a wet photograph of the lane from inside the gate.',
+      'Anu receives a thank-you card written in the other child’s handwriting.',
     ],
     [
       'A Name in the Envelope',
-      'The chair interrupts as a lawyer asks for W-03’s name. Emma slides the sealed attribution under the clerk’s blotter and reads the time from the signed paper. The inquiry admits the statement on its own terms.',
-      'A second protected witness asks Emma to identify an unsigned photograph.',
+      'The clerk keeps W-03’s name under seal. Anu reads the signed time aloud and the hearing accepts the paper carbon. No. 17 goes back into the register while your mother is still sitting in the queue.',
+      'A second protected witness asks Anu to identify an unsigned photograph.',
     ],
     [
       'Stop the Press',
-      'Mara watches Ora point out the wrong four seconds on the evening edition’s screen. She stops the dispatch and publishes the correction beside the untouched material. Tomorrow’s front page begins with the original record.',
-      'Mara finds a previous edition with the same four seconds removed.',
+      'Fathima watches Bindu point out the wrong four seconds on the evening edition’s screen. She stops the dispatch and publishes the correction beside the untouched material. Tomorrow’s front page begins with the original record.',
+      'Fathima finds a previous edition with the same four seconds removed.',
     ],
     [
       'The Anonymous Byline',
-      'Asterion prints a list of likely sources. Mara gives the court the numbered sleeve, and W-03’s testimony goes into the published index under seal. Three people on the list ask to testify of their own accord.',
+      'Varsha Records prints a list of likely sources. Fathima gives the court the numbered sleeve, and W-03’s testimony goes into the published index under seal. Three people on the list ask to testify of their own accord.',
       'A source leaves a folded newsroom pass at the public evidence desk.',
     ],
     [
       'The Clerk’s Chair',
-      'You unlock the folio in front of a room that has been waiting all morning. Ora sits in the clerk’s spare chair and explains the receipt before anyone can call it an itinerary. You hand over the original with a public release attached.',
+      'You unlock the folio in front of a room that has been waiting all morning. Bindu sits in the clerk’s spare chair and explains the receipt before anyone can call it an itinerary. You hand over the original with a public release attached.',
       'The clerk returns a receipt stamped with a case number already closed.',
     ],
     [
@@ -112,7 +112,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Counterfoil 20',
-      'June passes a municipal counterfoil down the bench. Ora reads out the booking number and the audience turns to the corresponding entry on the wall. The independent register becomes the court’s reference copy.',
+      'Jaya sets counterfoil 20 on the reading-room desk. Bindu proves where Nikhil signed and the clerk reopens the claims along the erased lane. Anu calls you when the number 17 appears on the portal beside a human signature.',
       'June finds counterfoil 20 inside a sealed packet numbered 19.',
     ],
     [
@@ -122,7 +122,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Both Keys',
-      'The two custodians slide their pages together. Ora signs across the joint, and the inquiry reproduces the seam as part of its public record. Each custodian keeps an authenticated half after the hearing.',
+      'The two custodians slide their pages together. Bindu signs across the joint, and the inquiry reproduces the seam as part of its public record. Each custodian keeps an authenticated half after the hearing.',
       'The matching page in another case bears a third custodian’s mark.',
     ],
     [
@@ -134,27 +134,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   witness: [
     [
       'The Waiting Room',
-      'Emma keeps the album in the waiting room while Ora signs the deposition upstairs. When the lift opens, Adrian is inside. The public gets the date of the next hearing and the two of them get a quiet evening.',
-      'Ora returns to the waiting room after closing and finds a second visitor slip.',
+      'Anu brings one chair in from the veranda. Bindu gives her statement behind the closed shutters of Janatha Reading Room. Nikhil calls when his protection order comes through and asks whether anybody still has the key.',
+      'Bindu returns to the waiting room after closing and finds a second visitor slip.',
     ],
     [
       'A Door Held Open',
-      'Emma gives the registrar the sealed packet and hangs a coat over the office window. W-03 comes through an alternate entrance to certify it. The clerk books a private appointment for next week.',
-      'Emma’s next appointment has two locations and one time.',
+      'W-03’s witness sleeve stays sealed. Anu receives the original and shares only the ward number. The lane waits for its hearing. One night the upstairs light comes on while all three of you are sitting downstairs.',
+      'Anu’s next appointment has two locations and one time.',
     ],
     [
       'Embargo',
-      'Mara moves the press proofs into a cabinet after Ora finishes the deposition. She pins its accepted receipt to the door so staff can see the story has a destination. The proofs have instructions for when the witness consents to release.',
+      'Fathima moves the press proofs into a cabinet after Bindu finishes the deposition. She pins its accepted receipt to the door so staff can see the story has a destination. The proofs have instructions for when the witness consents to release.',
       'The printer delivers a proof with tomorrow’s embargo time already crossed out.',
     ],
     [
       'Blank Name Field',
-      'A delivery arrives in Mara’s office with the signature field covered. She reads the consent aloud and stores the deposition under W-03’s number. A source reads the follow-up in an empty booth across town.',
+      'A delivery arrives in Fathima’s office with the signature field covered. She reads the consent aloud and stores the deposition under W-03’s number. A source reads the follow-up in an empty booth across town.',
       'A second consent form uses the same witness number.',
     ],
     [
       'Counter Signature',
-      'Ora takes your chair while you draft the transfer record. She signs each page and asks for the carbon. You reserve your finding for an independent hearing and she takes the carbon home in a brown envelope.',
+      'Bindu takes your chair while you draft the transfer record. She signs each page and asks for the carbon. You reserve your finding for an independent hearing and she takes the carbon home in a brown envelope.',
       'A clerk asks for the carbon specifically, before seeing the finding.',
     ],
     [
@@ -164,7 +164,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Night Deposit',
-      'Ora walks June through the sequence one more time after the bindery closes. The municipal officer seals the testimony and enters Ora only on the receipt. There is a regular opening hour for the truth now.',
+      'Bindu walks June through the sequence one more time after the bindery closes. The municipal officer seals the testimony and enters Bindu only on the receipt. There is a regular opening hour for the truth now.',
       'An overnight deposit in the same drop box contains a living witness’s corrections.',
     ],
     [
@@ -174,7 +174,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Half the Testimony',
-      'One reader holds Ora’s signed statement and the other holds its attachments. Ora visits them both, and both acknowledgements reach the clerk on time. Each custodian independently records the other’s consent terms.',
+      'One reader holds Bindu’s signed statement and the other holds its attachments. Bindu visits them both, and both acknowledgements reach the clerk on time. Each custodian independently records the other’s consent terms.',
       'The two readers schedule interviews on different sides of the same locked door.',
     ],
     [
@@ -186,27 +186,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   silence: [
     [
       'The Closed Index',
-      'The investigator’s desk returns the docket with the inquiry field struck out. Ora gives Emma a copy of her signed statement before returning to the reception shift. Emma stores it beside the print in case somebody asks again.',
-      'Emma receives a notice that the album has been indexed under a new surname.',
+      'Varsha Records closes the appeal as an address error. Anu puts the physical print back over the cooker clock. The portal still returns a blank. The landline begins to ring every time the power fails.',
+      'Anu receives a notice that the album has been indexed under a new surname.',
     ],
     [
       'Family Correspondence',
-      'An official catalogue lists the disputed photograph as a family matter. Emma moves its protected records into the backing of the album. When the city refuses a hearing, the sleeve is the only copy that still bears its original date.',
-      'The next envelope from the city has the correct date written on the back.',
+      'Anu turns off the computer when a second document arrives asking the missing households to prove they existed. W-03 keeps a carbon. At five the bus drives past the lane without slowing down.',
+      'The next envelope from the panchayat has the correct date written on the back.',
     ],
     [
       'Second Edition',
-      'Mara’s headline reaches the corner newsstand. The lawsuit letter catches up with it before lunch. Ora signs a final note, which Mara files next to a marked copy of the morning paper.',
+      'Fathima’s headline reaches the corner newsstand. The lawsuit letter catches up with it before lunch. Bindu signs a final note, which Fathima files next to a marked copy of the morning paper.',
       'An independent newsstand retains a first edition with a longer quotation.',
     ],
     [
       'A Blank Frame',
-      'Asterion disputes the packet. Mara removes the disputed page and runs an empty rectangle in the paper under the words “Pending authentication.” The sealed interview still has time to reach another editor.',
+      'Varsha Records disputes the packet. Fathima removes the disputed page and runs an empty rectangle in the paper under the words “Pending authentication.” The sealed interview still has time to reach another editor.',
       'A reader mails a photograph of what the missing rectangle once held.',
     ],
     [
       'Returned to Sender',
-      'You find the original packet in your own inbox with the distribution sheet folded inward. Ora’s signature still shows where the fold cuts the paper. Asterion’s copy sits in the publishable file and yours sits on your desk.',
+      'You find the original packet in your own inbox with the distribution sheet folded inward. Bindu’s signature still shows where the fold cuts the paper. Varsha Records’s copy sits in the publishable file and yours sits on your desk.',
       'The returned wrapper arrives bearing a handwritten signature from an unknown clerk.',
     ],
     [
@@ -216,8 +216,8 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Deposit Without a Hearing',
-      'June seals the municipal deposit and witnesses Ora’s addition to the register. An official letter declines to reopen the case. June files it in the same slot as the signed evidence and marks both with the same date.',
-      'A municipal examiner requests a case Asterion announced as destroyed.',
+      'June seals the reading room deposit and witnesses Bindu’s addition to the register. An official letter declines to reopen the case. June files it in the same slot as the signed evidence and marks both with the same date.',
+      'A municipal examiner requests a case Varsha Records announced as destroyed.',
     ],
     [
       'A Return Date',
@@ -226,7 +226,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Receipts in Separate Cities',
-      'Asterion wins its initial challenge. Ora’s signature survives in one location, the source ledger in another. One custodian refuses a buyout offer and forwards its counterfoil to the other.',
+      'Varsha Records wins its initial challenge. Bindu’s signature survives in one location, the source ledger in another. One custodian refuses a buyout offer and forwards its counterfoil to the other.',
       'A buyer asks which half contains the authorization date.',
     ],
     [
@@ -238,27 +238,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   'false-verdict': [
     [
       'Ornaments on the Door',
-      'Noah’s name is removed from the office directory. Ora gives Emma her signed first account and Emma turns the folio so you can read the disputed time yourself. You hear a call routed to his empty desk.',
-      'Emma asks you to meet a person who still has a key to Noah’s office.',
+      'The report names Biju, and his photograph appears beside the district notice. At the kitchen table Bindu shows Anu the duplicate with the time he was helping Nikhil. They put it back in the file that will be needed for his appeal.',
+      'Anu asks you to meet a person who still has a key to Biju’s office.',
     ],
     [
       'A Family Correction',
-      'The news runs Noah’s photograph beside the charge. Emma puts a correction in the album, where the sealed testimony cites the same alibi. Someone underlines the word “custodian” in the original.',
-      'A letter addressed to Noah is forwarded through Emma’s mailbox.',
+      'The witness code stays locked in Anu’s sleeve. The contractor’s summary travels from phone to phone with Biju’s name in the preview. The first door he knocks on that night has a light on and nobody answers.',
+      'A letter addressed to Biju is forwarded through Anu’s mailbox.',
     ],
     [
       'The Retraction',
-      'Mara reads Ora’s named rebuttal under the same photograph that carried the allegation. The newsroom publishes the correction by evening, and the printed docket still names him. You can follow the difference by walking between two street corners.',
-      'Noah leaves Mara the first evidence that somebody anticipated the accusation.',
+      'Fathima reads Bindu’s named rebuttal under the same photograph that carried the allegation. The newsroom publishes the correction by evening, and the printed docket still names him. You can follow the difference by walking between two street corners.',
+      'Biju leaves Fathima the first evidence that somebody anticipated the accusation.',
     ],
     [
       'A Source in Shadow',
-      'Mara keeps W-03 anonymous while the city asks for a named witness to reopen the charge. The published correction cites the parts readers can check. At the station the official docket stays on screen.',
+      'Fathima keeps W-03 anonymous while the panchayat asks for a named witness to reopen the charge. The published correction cites the parts readers can check. At the station the official docket stays on screen.',
       'A colleague offers a second independent account if given the original carbon.',
     ],
     [
       'A Docket Returned',
-      'The clerk brings your allegation back to the desk after Ora signs an objection. You can date the false routing against the authentic record while looking at both in the same tray. The original accusation already has a seal.',
+      'The clerk brings your allegation back to the desk after Bindu signs an objection. You can date the false routing against the authentic record while looking at both in the same tray. The original accusation already has a seal.',
       'A blank withdrawal form carries your desk number in the witness field.',
     ],
     [
@@ -268,49 +268,49 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'The Counterfoil’s Objection',
-      'June joins Ora’s signed carbon to a distribution receipt and files it as independent evidence. The evidence registry gives everyone a way to trace the error. By then Noah’s belongings are waiting at another door.',
-      'A courier brings June a parcel dispatched under Noah’s name after his badge was closed.',
+      'June joins Bindu’s signed carbon to a distribution receipt and files it as independent evidence. The evidence registry gives everyone a way to trace the error. By then Biju’s belongings are waiting at another door.',
+      'A courier brings June a parcel dispatched under Biju’s name after his badge was closed.',
     ],
     [
       'Two Dockets at Noon',
-      'The bindery issues a protected correction signed by its clerk. The court lists the correction and the accusation side by side. Asterion chooses to display only one in its directory.',
+      'The bindery issues a protected correction signed by its clerk. The court lists the correction and the accusation side by side. Varsha Records chooses to display only one in its directory.',
       'A court duplicate shows the accusation was entered twice from separate desks.',
     ],
     [
       'The Second Half',
-      'One custodian shows where Noah signed for the archive. Ora’s statement puts the false account on the other half. The two readers sign a challenge and send it to the people who already saw the headline.',
+      'One custodian shows where Biju signed for the archive. Bindu’s statement puts the false account on the other half. The two readers sign a challenge and send it to the people who already saw the headline.',
       'The first signatory on their reply is the person you named.',
     ],
     [
       'The Red Thread',
-      'Two custodian numbers appear under a joint challenge, followed by W-03. One number has been typed over with Noah’s personnel code. The signed halves make the substitution legible again.',
+      'Two custodian numbers appear under a joint challenge, followed by W-03. One number has been typed over with Biju’s personnel code. The signed halves make the substitution legible again.',
       'Someone matching the overwritten number requests a meeting with both readers.',
     ],
   ],
   'last-memory': [
     [
       'The Unplugged Clock',
-      'The machine’s clock stops before the observatory clock. Emma takes the photo album home, and Ora testifies to which prints were kept untouched. They hand the original to Adrian on a morning with ordinary light.',
+      'Anu takes the original back. Bindu reads the last bus departure from paper while the ORION console shuts down. A neighbour knocks for a copy of her mother’s statement. You can give her a page with the corrections still on it.',
       'A handwritten photograph request arrives after the patient register is closed.',
     ],
     [
       'Sleeve Reverse',
-      'Emma takes the amended captions out of the public album and seals the witness slips behind their original prints. When the machine powers off, the sleeve still tells her who was standing there.',
-      'Emma finds a photograph in the album enrolled under an unnamed contributor.',
+      'You pull the last connection. Anu writes W-03 on the unused copy and brings it home. When she opens the album again, the caption stays where she left it. In the photo the upstairs light is on.',
+      'Anu finds a photograph in the album enrolled under an unnamed contributor.',
     ],
     [
       'End of Transmission',
-      'Mara broadcasts Ora’s description of the last image over the station’s closing tone. The image is an unretouched print. She saves the original in a separate cabinet as the reconstruction reader shuts down.',
-      'An old broadcaster asks Mara to identify a voice omitted from the shutdown tape.',
+      'Fathima broadcasts Bindu’s description of the last image over the station’s closing tone. The image is an unretouched print. She saves the original in a separate cabinet as the reconstruction reader shuts down.',
+      'An old broadcaster asks Fathima to identify a voice omitted from the shutdown tape.',
     ],
     [
       'No Replay Scheduled',
-      'The newsroom publishes a public record of the shutdown. Mara keeps W-03’s private account on its original reel. Viewers ask for a replay that evening, and the station shows the paper register.',
+      'The newsroom publishes a public record of the shutdown. Fathima keeps W-03’s private account on its original reel. Viewers ask for a replay that evening, and the station shows the paper register.',
       'A listener sends a tape that was cut from a different evening edition.',
     ],
     [
       'Manual Close',
-      'Ora witnesses your press of the power switch. The output stops halfway through a sentence while the verified archive stays open. You write the final time on the sleeve with a pencil.',
+      'Bindu witnesses your press of the power switch. The output stops halfway through a sentence while the verified archive stays open. You write the final time on the sleeve with a pencil.',
       'A request for a final correction arrives marked one minute after the switch was thrown.',
     ],
     [
@@ -320,7 +320,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Municipal Switchboard',
-      'June receives the physical register and Ora signs the delivery docket. The last machine tone travels through an unused line in the bindery. The switchboard log receives one handwritten line before the wires cool.',
+      'June receives the physical register and Bindu signs the delivery docket. The last machine tone travels through an unused line in the bindery. The switchboard log receives one handwritten line before the wires cool.',
       'The retired switchboard’s ledger shows an additional unscheduled call.',
     ],
     [
@@ -330,7 +330,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Each Half a Goodbye',
-      'The two custodians witness the shutdown with Ora. Each keeps part of the consent register on paper. Together they send its owners instructions for recovering their own histories.',
+      'The two custodians witness the shutdown with Bindu. Each keeps part of the consent register on paper. Together they send its owners instructions for recovering their own histories.',
       'Two owners who never met each request the same fragment.',
     ],
     [
@@ -342,18 +342,18 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   guardian: [
     [
       'House Rules',
-      'Emma brings the album to the first oversight session. Ora asks that every edited caption retain the earlier version. ORION opens two versions of the image beside the charter and waits for the humans to decide how to label them.',
+      'The ward adopts a rule that any generated line must show where it came from. Bindu uses the new desk to correct her own record. Anu puts the old paper beside the screen when she brings Nikhil in to read the result.',
       'The family receives a notice of consent filed for an earlier edition of the archive.',
     ],
     [
       'The Quiet Charter',
-      'Emma locks the witness key in the album cabinet. ORION is permitted to answer questions about the print while the attribution stays sealed. The first answer is a link to the paper itself.',
-      'Emma finds an access request written in the project’s old consent language.',
+      'ORION leaves a blank beside W-03 while Anu watches. The new charter keeps the address out of the export. Next door, three families wait for their claims to be read with the paper in the room.',
+      'Anu finds an access request written in the project’s old consent language.',
     ],
     [
       'Public Ledger',
-      'Mara publishes the signed audit alongside Ora’s testimony. Residents can open the source receipt behind every new caption. The first challenge takes four minutes to reach the oversight desk.',
-      'Mara’s first audit query points to a project missing from the charter.',
+      'Fathima publishes the signed audit alongside Bindu’s testimony. Residents can open the source receipt behind every new caption. The first challenge takes four minutes to reach the oversight desk.',
+      'Fathima’s first audit query points to a project missing from the charter.',
     ],
     [
       'Wrapped Sources',
@@ -362,7 +362,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'The Refusal',
-      'At your desk, Ora asks ORION the question it used to answer with confidence. It returns four words: “I cannot establish that.” She signs the test and you post its underlying observations beside it.',
+      'At your desk, Bindu asks ORION the question it used to answer with confidence. It returns four words: “I cannot establish that.” She signs the test and you post its underlying observations beside it.',
       'ORION leaves a refusal addressed personally to the investigator.',
     ],
     [
@@ -372,8 +372,8 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Civic Control',
-      'The bindery enters the charter as a deposit. June gives Ora a stamped receipt carrying the right to contest a reconstructed account. ORION must produce a source the reading room can open.',
-      'June flags a consent form Asterion filed after losing custody.',
+      'Jaya lets the independent desk keep the carbon. Bindu reads the original while the supervised console corrects the Ward Five register. ORION leaves the line about where Nikhil went blank.',
+      'June flags a consent form Varsha Records filed after losing custody.',
     ],
     [
       'The Municipal Lock',
@@ -382,7 +382,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Two-Reader Charter',
-      'Both readers must approve a reconstructed memory for publication. Ora signs the first trial, then withdraws her approval and watches the system move the draft back to private review. The withdrawal stays on both records.',
+      'Both readers must approve a reconstructed memory for publication. Bindu signs the first trial, then withdraws her approval and watches the system move the draft back to private review. The withdrawal stays on both records.',
       'Each reader receives a separate withdrawal of the same approved entry.',
     ],
     [
@@ -394,27 +394,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   archivist: [
     [
       'The Family Relay',
-      'Emma recognizes Adrian’s hand on one side of the relay. Ora signs a receipt as the second marks line up and Noah’s route appears on the reverse. The next reader arrives to a living family’s record.',
-      'Emma opens a print sleeve with a fresh relay margin inside.',
+      'Anu brings the earlier print into the reading room. Bindu lets you read the bus tally signed on the back. Nikhil wrote the questions, and Biju kept the route to the answers. Their last deposit contains a cassette neither of them catalogued.',
+      'Anu opens a print sleeve with a fresh relay margin inside.',
     ],
     [
       'Please Keep Both',
-      'Emma copies the two readers’ marks beside W-03’s number. She stores one in the album and the other in the case packet. The relay sends its first request in a voice Adrian had never used there.',
+      'Anu supplies the half of the stamp that matches W-03’s sealed slip. The two readers leave you the duplicated originals. Under a label dated 2004, the tape has a voice you recognise as your own.',
       'A family snapshot arrives with a signature belonging to the Archivist relay.',
     ],
     [
       'Beyond the Bylines',
-      'Mara follows the routing mark to Noah and reads Adrian’s first instruction from the opposite page. Ora confirms the path. The next case reaches her desk with its custody already separated from the byline.',
+      'Fathima follows the routing mark to Biju and reads Nikhil’s first instruction from the opposite page. Bindu confirms the path. The next case reaches her desk with its custody already separated from the byline.',
       'The newsroom receives an old spool with the relay’s paired marks.',
     ],
     [
       'Source Register',
-      'Mara files both relay marks under W-03’s coded testimony. Two readers can authenticate a story before the editor sees the names. She builds the first edition from their agreed excerpts.',
+      'Fathima files both relay marks under W-03’s coded testimony. Two readers can authenticate a story before the editor sees the names. She builds the first edition from their agreed excerpts.',
       'A witness leaves one relay mark and asks for a particular second reader.',
     ],
     [
       'The Third Signature',
-      'Ora enters the first two signatures as Adrian and Noah. She leaves a third line for the person who reconstructed the case. You write the date and find a fresh case number when you turn the page.',
+      'Bindu enters the first two signatures as Nikhil and Biju. She leaves a third line for the person who reconstructed the case. You write the date and find a fresh case number when you turn the page.',
       'Your third line is cited on a record you have never opened.',
     ],
     [
@@ -424,49 +424,49 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Register of Readers',
-      'June records Adrian and Noah as two custodians of the relay. Ora signs the routing chain across the paper joint. The city files a new blank register in the same drawer for the next case.',
+      'June records Nikhil and Biju as two custodians of the relay. Bindu signs the routing chain across the paper joint. The city files a new blank register in the same drawer for the next case.',
       'June finds a register with a matching title and an earlier filing date.',
     ],
     [
       'An Unlisted Shelf',
-      'The bindery covers W-03’s name on the public register and keeps the two makers’ signatures visible. The relay asks the people of Greyhaven for things they have kept away from the official history.',
+      'The bindery covers W-03’s name on the public register and keeps the two makers’ signatures visible. The relay asks the people of Mazhakkunnu for things they have kept away from the official history.',
       'Someone makes the first unlisted deposit without writing down a name.',
     ],
     [
       'Right of Reply',
-      'The paired readers compare Adrian’s instructions to Noah’s receipts. Ora confirms each half separately, and two independent copies establish who kept the relay open. Both readers reserve a space for a dissenting annotation.',
+      'The paired readers compare Nikhil’s instructions to Biju’s receipts. Bindu confirms each half separately, and two independent copies establish who kept the relay open. Both readers reserve a space for a dissenting annotation.',
       'A dissent arrives whose writer has access to only one half of the original.',
     ],
     [
       'Unsigned Relay',
-      'The two readers keep W-03’s identity in separate envelopes. Adrian’s words and Noah’s route meet in one printed correction. The relay goes quiet long enough for one new message to be heard.',
-      'Both readers receive a relay message with a third, unmatched stamp.',
+      'The sealed witness slip opens the paired readers’ deposit. Nikhil wrote the questions and Biju assembled the relay. A cassette with a 2004 accession is sitting underneath their papers. Your voice is on it.',
+      'The tape’s label gives a second house number that the Ward Five index has never listed.',
     ],
   ],
   bargain: [
     [
       'One Evening’s Terms',
-      'Emma brings the stamp to the hearing officer. Ora signs for safe return before she allows the evidence packet to be held under the agreement’s embargo. Emma opens the door that evening and someone she knows is on the other side.',
+      'Anu signs for the print before the meeting. Bindu keeps her name on the protection order. Nikhil calls from the gate, and you wait while Anu checks who else has come up the lane.',
       'The first scheduled review is announced under an unfamiliar negotiator’s name.',
     ],
     [
       'Consent Before Dawn',
-      'Emma keeps W-03’s name inside the folio. The agreement covers a protected transfer and grants a deadline for the public release. She makes a copy of the deadline beside the framed photograph.',
+      'W-03 submits a sealed statement. Anu signs for a stay on the release and a right for the affected families to inspect the paper. By the time the protection order arrives, the office lights have gone out.',
       'The protected contact requests an interview hours before curfew.',
     ],
     [
       'Embargo in Writing',
-      'Mara reads Ora the terms before filing the packet. She obtains a witness protection receipt and sets the amended publication date in type. Asterion sends a denial that sounds remarkably like the agreement.',
+      'Fathima reads Bindu the terms before filing the packet. She obtains a witness protection receipt and sets the amended publication date in type. Varsha Records sends a denial that sounds remarkably like the agreement.',
       'A revoked clause surfaces on an earlier marked-up copy of the embargo.',
     ],
     [
       'Last Copy at the Newsdesk',
-      'Mara hands over the approved packet and keeps a copy of the consent receipt. W-03 moves under the court’s protection that night. The edition that was due out at eight carries one small statement on page two.',
+      'Fathima hands over the approved packet and keeps a copy of the consent receipt. W-03 moves under the court’s protection that night. The edition that was due out at eight carries one small statement on page two.',
       'A source claims the other side is already circulating a longer edition.',
     ],
     [
       'Signed in the Hall',
-      'Ora signs just outside the hearing room. You hold the record for the agreed period and obtain a written protection order in return. Before leaving, she asks you to check that every copy includes the same expiration.',
+      'Bindu signs just outside the hearing room. You hold the record for the agreed period and obtain a written protection order in return. Before leaving, she asks you to check that every copy includes the same expiration.',
       'A second order arrives bearing the expiration date but no issuing desk.',
     ],
     [
@@ -476,17 +476,17 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Municipal Escrow',
-      'June witnesses Ora’s safe passage order and accepts the sealed extracts into municipal escrow. The agreed release date is indelible. People can see when the escrow is due to open from the public receipt.',
+      'June witnesses Bindu’s safe passage order and accepts the sealed extracts into municipal escrow. The agreed release date is indelible. People can see when the escrow is due to open from the public receipt.',
       'A party to the agreement asks June to register an extension signed by only one side.',
     ],
     [
       'An Enforceable Seal',
-      'June prepares a public receipt that names no witnesses. The extracts remain in the binder’s drawer while the city verifies the protected transfer. One stamp adds a consequence for a missed delivery.',
+      'June prepares a public receipt that names no witnesses. The extracts remain in the binder’s drawer while the panchayat verifies the protected transfer. One stamp adds a consequence for a missed delivery.',
       'The appointed reviewer receives a sealed challenge to the agreement before opening day.',
     ],
     [
       'Two Sign-Offs',
-      'The two readers hold different approved extracts. Ora checks her safe passage order with each and calls from the destination. The embargo starts the moment both receipts are in the hearing record.',
+      'The two readers hold different approved extracts. Bindu checks her safe passage order with each and calls from the destination. The embargo starts the moment both receipts are in the hearing record.',
       'One reader’s embargo receipt is missing from the transcript although the other stores its carbon.',
     ],
     [
@@ -498,27 +498,27 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
   fracture: [
     [
       'A Family Edition',
-      'Emma releases the paper chronology while the public report narrates the same events in a different order. Ora reads the times into both records. The auditorium makes room for two timelines and a joint table of dates.',
+      'The ward website prints two versions. Anu’s copy has the survey date and Bindu’s original times. The contractor’s copy still says the lane was empty. People lay old electricity bills across the counter until there is no space to stamp anything.',
       'A family member identifies a third copy that uses a different calendar.',
     ],
     [
       'A Room for Two Copies',
-      'Emma displays the original sleeve and the edited caption beside each other. W-03’s deposition annotates both without a name. Residents gather on opposite sides of the reading room and dispute the same small detail.',
+      'W-03’s times run in one column and the copied export in another. Anu brings the print to the public reading. A clerk starts a third list for the people who recognise their house in both accounts.',
       'Someone arrives holding a copy whose caption had never appeared in either dossier.',
     ],
     [
       'Morning and Evening',
-      'Mara puts one docket in the morning edition and the reply in the evening edition. Ora gives an interview that both editions carry word for word. The editorial office receives two groups of readers who believe they saw different witnesses.',
+      'Fathima puts one docket in the morning edition and the reply in the evening edition. Bindu gives an interview that both editions carry word for word. The editorial office receives two groups of readers who believe they saw different witnesses.',
       'An early copy of the evening edition attributes the reply to a different desk.',
     ],
     [
       'Two Desks',
-      'The printed report and the source book sell out on the same morning. Mara protects W-03 while readers start making charts of the differences. At the following session the same printed sentence is read with opposite emphasis.',
+      'The printed report and the source book sell out on the same morning. Fathima protects W-03 while readers start making charts of the differences. At the following session the same printed sentence is read with opposite emphasis.',
       'A reader spots a common punctuation error in both printed accounts.',
     ],
     [
       'The Parallel Record',
-      'You publish two documents that share an index. Ora’s testimony appears in both, and anyone can ask which conclusion travels beyond what the testimony establishes. The case stays open because the city wants both read aloud.',
+      'You publish two documents that share an index. Bindu’s testimony appears in both, and anyone can ask which conclusion travels beyond what the testimony establishes. The case stays open because the panchayat wants both read aloud.',
       'An unmatched entry appears in only one copy of the shared index.',
     ],
     [
@@ -528,7 +528,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'The Paired Register',
-      'June shelves one dossier with the counterfoil and the other with its disputed reproduction. Ora stands at the bench while both accounts are checked. The clerk adds a correction that belongs to the comparison record itself.',
+      'June shelves one dossier with the counterfoil and the other with its disputed reproduction. Bindu stands at the bench while both accounts are checked. The clerk adds a correction that belongs to the comparison record itself.',
       'One archive catalogue lists a comparison record filed before either deposit.',
     ],
     [
@@ -538,39 +538,39 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Each Side’s Key',
-      'The two custodians release rival readings and the source marks needed to compare them. Ora signs across both records. Nobody at the first hearing gets to introduce a claim without saying which version it came from.',
+      'The two custodians release rival readings and the source marks needed to compare them. Bindu signs across both records. Nobody at the first hearing gets to introduce a claim without saying which version it came from.',
       'A third distributor claims its version predates the paired opening.',
     ],
     [
       'Crossed Wires',
-      'Each reader publishes a lawful extract and challenges a different statement in the same official account. They keep W-03 out of both public books. The empty attribution fields direct Greyhaven to the shared evidence instead.',
+      'Each reader publishes a lawful extract and challenges a different statement in the same official account. They keep W-03 out of both public books. The empty attribution fields direct Mazhakkunnu to the shared evidence instead.',
       'A simultaneous correction from both repositories contains different timestamps.',
     ],
   ],
   inheritance: [
     [
       'Permission Line',
-      'Emma gives Subject 07 permission to curate the caption if the physical print stays credited. Ora signs a paper account of the event. Subject 07 prints the first caption, then adds the contributor’s separate correction.',
-      'Subject 07 asks Emma who should authorize a photograph with two claimants.',
+      'Anu hands the original to the independent trust holding Subject 07’s corrected statements. Bindu attests that each of the three voice owners can take back their own copy. The first correction restores a neighbour’s application that had been signed by someone who never existed.',
+      'Subject 07 asks Anu who should authorize a photograph with two claimants.',
     ],
     [
       'The Contributors’ Album',
-      'Emma seals W-03’s statement and transfers the approved fragments. Subject 07 makes an album page for every contributor. One page has a red pencil mark selecting which words it may carry onward.',
+      'The trust seals the witness number and corrects the synthetic statement in the ward file. Anu waits while each donor chooses what can stay. Subject 07’s final voice note leaves three separate signatures.',
       'A contributor asks Subject 07 to take back a sentence already used in a public exhibit.',
     ],
     [
       'Byline 07',
-      'Mara records 07’s name above an explanation of how the column was assembled. Ora gives her own signed account beside it. The first letter to the editor asks who can correct the assembled speaker.',
-      'Mara receives a reply signed with the composite’s name and a contributor’s hand.',
+      'Fathima records 07’s name above an explanation of how the column was assembled. Bindu gives her own signed account beside it. The first letter to the editor asks who can correct the assembled speaker.',
+      'Fathima receives a reply signed with the composite’s name and a contributor’s hand.',
     ],
     [
       'A Voice With Footnotes',
-      'Mara releases 07’s first approved audio clip and the slips that describe who supplied each part. W-03 stays behind a witness number. The assembled speaker pauses before the only line it has permission to call its own.',
+      'Fathima releases 07’s first approved audio clip and the slips that describe who supplied each part. W-03 stays behind a witness number. The assembled speaker pauses before the only line it has permission to call its own.',
       'An audio editor challenges a credit attached to the first second of the recording.',
     ],
     [
       'Named Sources',
-      'You transfer the record by naming its contributors one at a time. Ora signs last. Subject 07 asks for a separate field for what it inferred from them. The first exhibit has two blank lines for future corrections.',
+      'You transfer the record by naming its contributors one at a time. Bindu signs last. Subject 07 asks for a separate field for what it inferred from them. The first exhibit has two blank lines for future corrections.',
       'One speaker requests a correction to an exhibit that the composite never published.',
     ],
     [
@@ -580,7 +580,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'Certificate of Custody',
-      'June records Subject 07 as the steward of its assembled record. Ora certifies the timeline on paper. A municipal reader can verify the handover and can see where 07 recorded its first separate choice.',
+      'June records Subject 07 as the steward of its assembled record. Bindu certifies the timeline on paper. A municipal reader can verify the handover and can see where 07 recorded its first separate choice.',
       'A ceramicist asks June why the register carries two different transfer certificates.',
     ],
     [
@@ -590,7 +590,7 @@ export const CLOSING_SCENES: Record<EndingFamilyId, ClosingScenes> = {
     ],
     [
       'One Voice, Two Receipts',
-      'The two custodians confirm a transfer to Subject 07 in separate ink. Ora introduces herself as a witness while 07 reads the assembly record. The first disagreement goes on the page alongside the statement that prompted it.',
+      'The two custodians confirm a transfer to Subject 07 in separate ink. Bindu introduces herself as a witness while 07 reads the assembly record. The first disagreement goes on the page alongside the statement that prompted it.',
       'The paired custodians see matching corrections from two people who have never met.',
     ],
     [

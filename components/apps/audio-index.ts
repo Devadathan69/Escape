@@ -6,6 +6,60 @@ export interface Reel {
   captions: string[]
 }
 export const recordings: Record<string, Reel> = {
+  c01a16: {
+    url: '/assets/apps/voice/c01a16.mp3',
+    duration: 7.13,
+    wave: [
+      3, 4, 4, 5, 5, 5, 7, 38, 67, 32, 7, 6, 48, 42, 16, 61, 46, 51, 29, 6, 6, 6, 5, 5, 4, 4, 3, 3, 3, 45, 70, 62,
+      47, 57, 55, 30, 7, 5, 4, 4, 3, 3, 4, 4, 4, 5, 5, 6, 32, 6, 5, 4, 4, 31, 9, 3, 3, 4, 5, 5, 5, 6, 5, 5, 5, 4,
+      4, 3, 3, 3, 4, 4, 5, 5, 6, 6, 6, 5, 5, 4, 3, 3, 3, 3,
+    ],
+    starts: [0, 2.3, 4.1],
+    captions: ['Don’t come home.', 'I’m there.', '[Two taps. Heavy rain.]'],
+  },
+  c02a20: {
+    url: '/assets/apps/voice/c02a20.mp3',
+    duration: 13.83,
+    wave: [
+      3, 4, 58, 100, 100, 86, 100, 85, 48, 90, 28, 8, 5, 3, 3, 4, 5, 6, 5, 5, 100, 35, 98, 92, 100, 56, 48, 54, 33,
+      41, 58, 56, 47, 49, 65, 90, 88, 100, 11, 68, 50, 4, 3, 4, 5, 5, 6, 5, 23, 3, 23, 6, 6, 6, 17, 17, 17, 19, 19,
+      9, 6, 5, 24, 34, 13, 60, 41, 27, 47, 19, 55, 24, 23, 5, 6, 5, 4, 3, 3, 5, 6, 5, 3, 3,
+    ],
+    starts: [0, 3, 8, 10.1],
+    captions: [
+      'Sasi: I know nothing about this.',
+      'Sasi: He still owes me for two chayas. The second one was full.',
+      '[Two taps on a glass. A chair scrapes.]',
+      'Background voice: Chetta, where’s the bus token?',
+    ],
+  },
+  c06a16: {
+    url: '/assets/apps/voice/c06a16.mp3',
+    duration: 7.56,
+    wave: [
+      3, 3, 3, 48, 28, 44, 13, 46, 29, 15, 42, 24, 47, 21, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      23, 45, 24, 38, 67, 9, 61, 39, 32, 62, 77, 62, 54, 34, 32, 35, 64, 31, 31, 45, 32, 48, 34, 40, 44, 16, 40,
+      56, 17, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 30, 3, 3, 3, 3, 31, 3, 3, 3, 3, 3,
+    ],
+    starts: [0, 2.7, 6.6],
+    captions: [
+      'ORION: Independent witness.',
+      'Reconstructed investigator: The paper border still says seventeen.',
+      '[Two taps.]',
+    ],
+  },
+  'archivist-cassette': {
+    url: '/assets/apps/voice/archivist-cassette.mp3',
+    duration: 7.63,
+    wave: [
+      8, 12, 15, 16, 18, 19, 18, 18, 17, 16, 14, 12, 9, 9, 11, 15, 17, 26, 100, 76, 19, 100, 100, 83, 100, 100,
+      100, 99, 18, 17, 17, 17, 19, 17, 17, 16, 12, 10, 8, 10, 13, 16, 17, 16, 18, 19, 18, 96, 100, 100, 97, 76, 29,
+      14, 15, 18, 19, 19, 20, 17, 16, 15, 11, 25, 21, 11, 13, 17, 31, 25, 18, 19, 18, 16, 15, 11, 8, 10, 12, 14, 4,
+      3, 3, 3,
+    ],
+    starts: [0, 1.4, 4, 5.8],
+    captions: ['[Tape hiss.]', 'Don’t come home.', 'I’m there.', '[Two taps. Tape stops.]'],
+  },
   'line-check': {
     url: '/assets/apps/voice/line-check.mp3',
     duration: 10.11,
@@ -24,18 +78,18 @@ export const recordings: Record<string, Reel> = {
   },
   c02a07: {
     url: '/assets/apps/voice/c02a07.mp3',
-    duration: 13.59,
+    duration: 13.87,
     wave: [
-      3, 7, 61, 14, 43, 30, 11, 58, 41, 48, 56, 27, 32, 30, 3, 3, 3, 3, 3, 4, 66, 47, 67, 46, 43, 40, 41, 36, 41,
-      53, 40, 20, 54, 51, 10, 3, 3, 59, 35, 19, 10, 6, 3, 3, 3, 58, 36, 19, 10, 6, 3, 3, 3, 3, 3, 3, 16, 60, 64,
-      30, 33, 44, 35, 30, 48, 27, 26, 46, 33, 15, 8, 57, 11, 58, 38, 46, 28, 30, 36, 44, 10, 3, 3, 3,
+      3, 8, 61, 10, 46, 25, 19, 59, 43, 50, 54, 23, 34, 19, 3, 3, 3, 3, 3, 33, 71, 49, 66, 24, 50, 28, 43, 48, 26,
+      60, 21, 39, 59, 23, 3, 3, 53, 40, 21, 11, 6, 3, 3, 3, 56, 37, 20, 11, 6, 3, 3, 3, 3, 3, 3, 29, 60, 59, 38,
+      16, 50, 19, 31, 57, 55, 43, 37, 42, 48, 17, 4, 51, 22, 47, 51, 48, 23, 34, 31, 47, 14, 3, 3, 3,
     ],
     starts: [0, 3, 6, 9],
     captions: [
       "I've passed under the iron fish.",
       'Four green tiles missing from its tail.',
       '[Two ferry chimes under an awning.]',
-      "I'll get back to Eastgate on foot. Don't wait on the platform.",
+      "I'll get back to Lower Junction on foot. Don't wait on the platform.",
     ],
   },
   c06a03: {
@@ -89,18 +143,18 @@ export const recordings: Record<string, Reel> = {
   },
   c09a18: {
     url: '/assets/apps/voice/c09a18.mp3',
-    duration: 20.87,
+    duration: 20.91,
     wave: [
-      3, 52, 38, 24, 32, 41, 32, 39, 18, 33, 27, 40, 35, 50, 29, 3, 3, 3, 56, 51, 72, 40, 49, 23, 44, 44, 45, 61,
-      25, 3, 3, 3, 3, 12, 32, 62, 36, 46, 46, 38, 34, 37, 39, 27, 41, 46, 46, 31, 27, 13, 29, 27, 17, 39, 33, 43,
-      56, 39, 3, 3, 3, 3, 3, 3, 50, 48, 27, 40, 33, 31, 50, 38, 40, 42, 58, 59, 50, 32, 51, 31, 45, 39, 3, 3,
+      3, 44, 41, 50, 24, 26, 35, 31, 47, 5, 35, 31, 33, 43, 47, 33, 3, 3, 57, 52, 71, 40, 48, 22, 44, 45, 44, 62,
+      21, 3, 3, 3, 3, 14, 36, 59, 39, 45, 45, 38, 34, 38, 39, 25, 46, 41, 46, 34, 23, 20, 29, 22, 17, 39, 32, 48,
+      55, 34, 3, 3, 3, 3, 3, 3, 56, 46, 20, 47, 23, 32, 46, 43, 38, 37, 57, 64, 48, 37, 36, 28, 45, 37, 3, 3,
     ],
     starts: [0, 4.3, 8.2, 15.8],
     captions: [
-      'Mara, if this reached you, it is after the withdrawal.',
+      'Fathima, if this reached you, it is after the withdrawal.',
       'I have a room with a window. I am alive.',
       'The torn card I sent with this cuts through a streetlamp. I kept the piece with the railing.',
-      'No address, please. Tell Emma the pencil rolled under the table again.',
+      'No address, please. Tell Anu the pencil rolled under the table again.',
     ],
   },
   c10a09: {
@@ -108,15 +162,15 @@ export const recordings: Record<string, Reel> = {
     duration: 13.93,
     wave: [
       3, 12, 63, 52, 55, 49, 39, 56, 32, 42, 7, 49, 29, 54, 71, 16, 3, 3, 3, 86, 100, 100, 100, 15, 72, 26, 88, 93,
-      78, 91, 62, 3, 94, 84, 58, 67, 82, 100, 97, 95, 85, 52, 63, 63, 72, 3, 3, 3, 3, 3, 3, 3, 3, 42, 44, 65, 59,
+      78, 91, 62, 3, 94, 86, 59, 17, 74, 70, 97, 94, 85, 52, 62, 63, 72, 3, 3, 3, 3, 3, 3, 3, 3, 42, 44, 65, 59,
       51, 23, 38, 22, 3, 3, 3, 3, 3, 3, 3, 3, 3, 100, 90, 6, 84, 88, 85, 64, 76, 57, 90, 70, 3, 3, 3,
     ],
     starts: [0, 3, 8.7, 11.4],
     captions: [
       'Examiner: What are you hoping to get from today?',
-      'Emma: My own description of the day, even the parts Adrian remembers differently.',
+      'Anu: My own description of the day, even the parts Nikhil remembers differently.',
       'Examiner: Would you endorse a product?',
-      'Emma: No. That is not why I came.',
+      'Anu: No. That is not why I came.',
     ],
   },
   c10a11: {
@@ -146,7 +200,7 @@ export const recordings: Record<string, Reel> = {
     captions: [
       'Volunteer: I put the letter in a green envelope.',
       'Playback: I put the letter in a grey envelope.',
-      'Hart: Which word should we keep?',
+      'Meera: Which word should we keep?',
       'Volunteer: Green. I am correcting the machine. Keep the old reading beside it in case someone asks.',
     ],
   },

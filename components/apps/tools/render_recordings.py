@@ -20,13 +20,29 @@ RATE = 22050
 # Each event is scheduled against the fictional recorder's clock. The captions
 # describe the audible information, including the interruptions shared by Tape 19.
 REELS = {
+    'c01a16': (
+        [(0, 'Don’t come home.'), (2.3, 'I’m there.'), (4.1, '[Two taps. Heavy rain.]')],
+        [(0, 'water', 6.8), (.4, 'low', "Don't come home."), (2.3, 'low', "I'm there."), (4.1, 'knock', 170), (4.55, 'knock', 155)],
+    ),
+    'c02a20': (
+        [(0, 'Sasi: I know nothing about this.'), (3, 'Sasi: He still owes me for two chayas. The second one was full.'), (8, '[Two taps on a glass. A chair scrapes.]'), (10.1, 'Background voice: Chetta, where’s the bus token?')],
+        [(0, 'water', 13.5), (.2, 'voice', 'I know nothing about this.'), (3.1, 'voice', 'He still owes me for two cups of tea. The second one was full.'), (8, 'knock', 460), (8.35, 'knock', 435), (8.9, 'paper', .9), (10.1, 'low', 'Chetta, where is the bus token?')],
+    ),
+    'c06a16': (
+        [(0, 'ORION: Independent witness.'), (2.7, 'Reconstructed investigator: The paper border still says seventeen.'), (6.6, '[Two taps.]')],
+        [(.1, 'playback', 'Independent witness.'), (2.8, 'low', 'The paper border still says seventeen.'), (6.6, 'knock', 170), (7.05, 'knock', 155)],
+    ),
+    'archivist-cassette': (
+        [(0, '[Tape hiss.]'), (1.4, 'Don’t come home.'), (4, 'I’m there.'), (5.8, '[Two taps. Tape stops.]')],
+        [(0, 'static', 7.3), (1.4, 'voice', "Don't come home."), (4, 'voice', "I'm there."), (5.8, 'knock', 170), (6.25, 'knock', 155)],
+    ),
     'line-check': (
         [(0, 'Reading room to archive desk.'), (2.2, 'The rain has stopped.'), (4.4, 'I am returning the spare key to its hook.'), (8.2, 'End of line check.')],
         [(0.15, 'voice', 'Reading room to archive desk.'), (2.3, 'voice', 'The rain has stopped.'), (4.5, 'voice', 'I am returning the spare key to its hook.'), (8.3, 'voice', 'End of line check.')],
     ),
     'c02a07': (
-        [(0, "I've passed under the iron fish."), (3, 'Four green tiles missing from its tail.'), (6, '[Two ferry chimes under an awning.]'), (9, "I'll get back to Eastgate on foot. Don't wait on the platform.")],
-        [(0.12, 'low', "I've passed under the iron fish."), (3, 'low', 'Four green tiles missing from its tail.'), (6, 'bell', 540), (7.3, 'bell', 540), (9, 'low', "I'll get back to Eastgate on foot. Don't wait on the platform.")],
+        [(0, "I've passed under the iron fish."), (3, 'Four green tiles missing from its tail.'), (6, '[Two ferry chimes under an awning.]'), (9, "I'll get back to Lower Junction on foot. Don't wait on the platform.")],
+        [(0.12, 'low', "I've passed under the iron fish."), (3, 'low', 'Four green tiles missing from its tail.'), (6, 'bell', 540), (7.3, 'bell', 540), (9, 'low', "I'll get back to Lower Junction on foot. Don't wait on the platform.")],
     ),
     'c06a03': (
         [(2, 'First bell. A tray touches wood.'), (11, 'Second bell. Clerk: “Cup received.”'), (14, 'Two taps from the tray. Running water stops.'), (23, 'Third bell. The door opens.')],
@@ -41,19 +57,19 @@ REELS = {
         [(0.1, 'paper', 1.9), (4.8, 'low', 'correction'), (9, 'static', 1.9), (12.05, 'low', 'Their address'), (16, 'knock', 180), (16.23, 'knock', 120), (16.8, 'knock', 118), (17.15, 'knock', 95)],
     ),
     'c09a18': (
-        [(0, 'Mara, if this reached you, it is after the withdrawal.'), (4.3, 'I have a room with a window. I am alive.'), (8.2, 'The torn card I sent with this cuts through a streetlamp. I kept the piece with the railing.'), (15.8, 'No address, please. Tell Emma the pencil rolled under the table again.')],
-        [(0.12, 'low', 'Mara, if this reached you, it is after the withdrawal.'), (4.3, 'low', 'I have a room with a window. I am alive.'), (8.2, 'low', 'The torn card I sent with this cuts through a streetlamp. I kept the piece with the railing.'), (15.8, 'low', 'No address, please. Tell Emma the pencil rolled under the table again.')],
+        [(0, 'Fathima, if this reached you, it is after the withdrawal.'), (4.3, 'I have a room with a window. I am alive.'), (8.2, 'The torn card I sent with this cuts through a streetlamp. I kept the piece with the railing.'), (15.8, 'No address, please. Tell Anu the pencil rolled under the table again.')],
+        [(0.12, 'low', 'Fathima, if this reached you, it is after the withdrawal.'), (4.3, 'low', 'I have a room with a window. I am alive.'), (8.2, 'low', 'The torn card I sent with this cuts through a streetlamp. I kept the piece with the railing.'), (15.8, 'low', 'No address, please. Tell Anu the pencil rolled under the table again.')],
     ),
     'c10a09': (
-        [(0, 'Examiner: What are you hoping to get from today?'), (3, 'Emma: My own description of the day, even the parts Adrian remembers differently.'), (8.7, 'Examiner: Would you endorse a product?'), (11.4, 'Emma: No. That is not why I came.')],
-        [(0.1, 'low', 'What are you hoping to get from today?'), (3, 'voice', 'My own description of the day, even the parts Adrian remembers differently.'), (8.7, 'low', 'Would you endorse a product?'), (11.4, 'voice', 'No. That is not why I came.')],
+        [(0, 'Examiner: What are you hoping to get from today?'), (3, 'Anu: My own description of the day, even the parts Nikhil remembers differently.'), (8.7, 'Examiner: Would you endorse a product?'), (11.4, 'Anu: No. That is not why I came.')],
+        [(0.1, 'low', 'What are you hoping to get from today?'), (3, 'voice', 'My own description of the day, even the parts Nikhil remembers differently.'), (8.7, 'low', 'Would you endorse a product?'), (11.4, 'voice', 'No. That is not why I came.')],
     ),
     'c10a11': (
         [(0, 'The railing was cold enough that I took my hand away.'), (4.1, 'If you ask me what time we were there, I can tell you the colour of my sleeve, not the hour.')],
         [(0.1, 'voice', 'The railing was cold enough that I took my hand away.'), (4.1, 'voice', 'If you ask me what time we were there, I can tell you the colour of my sleeve, not the hour.')],
     ),
     'c11a06': (
-        [(2, 'Volunteer: I put the letter in a green envelope.'), (12, 'Playback: I put the letter in a grey envelope.'), (19, 'Hart: Which word should we keep?'), (22, 'Volunteer: Green. I am correcting the machine. Keep the old reading beside it in case someone asks.')],
+        [(2, 'Volunteer: I put the letter in a green envelope.'), (12, 'Playback: I put the letter in a grey envelope.'), (19, 'Meera: Which word should we keep?'), (22, 'Volunteer: Green. I am correcting the machine. Keep the old reading beside it in case someone asks.')],
         [(2, 'low', 'I put the letter in a green envelope.'), (12, 'playback', 'I put the letter in a grey envelope.'), (19, 'voice', 'Which word should we keep?'), (22, 'low', 'Green. I am correcting the machine. Keep the old reading beside it in case someone asks.')],
     ),
 }

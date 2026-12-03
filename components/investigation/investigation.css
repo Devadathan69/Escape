@@ -1251,3 +1251,8 @@
     }
   }
 }
+.inv-cassette audio {
+  display: block;
+  width: min(100%, 330px);
+  margin: 12px 0;
+}

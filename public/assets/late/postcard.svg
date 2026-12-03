@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
-  <title id="title">Emma’s retained half of a Greyhaven postcard</title>
+  <title id="title">Anu’s retained half of a Mazhakkunnu postcard</title>
   <desc id="desc">A torn half postcard with an old streetlamp and a bent section of railing along its irregular left edge, mounted on a dark album page.</desc>
   <defs>
     <clipPath id="tear"><path d="m362 73 294 0v285H345l11-22-19-16 20-22-15-23 16-21-14-18 19-23-23-27 15-18-12-21 20-25-16-23z"/></clipPath>
@@ -17,5 +17,5 @@
     <path d="M303 80h344v269H303" stroke="#d9c8a7" stroke-width="9" fill="none"/>
   </g>
   <g fill="none" stroke="#91a394" stroke-width="1.5"><path d="m219 174 72-9 52-20m-125 93 81 12 39 14"/></g>
-  <g fill="#c9c7a9" font-family="monospace" font-size="14"><text x="81" y="178">Lamp head</text><text x="81" y="242">Bent rail</text><text x="78" y="387" font-size="12">E. Vale / right half retained before withdrawal.</text></g>
+  <g fill="#c9c7a9" font-family="monospace" font-size="14"><text x="81" y="178">Lamp head</text><text x="81" y="242">Bent rail</text><text x="78" y="387" font-size="12">A. Soman / right half retained before withdrawal.</text></g>
 </svg>

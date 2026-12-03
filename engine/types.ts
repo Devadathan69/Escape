@@ -81,6 +81,7 @@ export interface Chapter {
   outro: string
   characters: string[]
   theme: string
+  featured?: string[]
   artifacts: Artifact[]
   puzzles: Puzzle[]
 }

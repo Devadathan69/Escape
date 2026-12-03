@@ -664,7 +664,7 @@ export function ShareCard({ onClose, daily }: { onClose: () => void; daily?: Dai
   const finished = chapter?.puzzles.filter((p) => !p.optional).every((p) => save.completed.includes(p.id))
   const earned = save.achievements.filter((id) => ACHIEVEMENTS.some((a) => a.id === id)).length
   const report: Report = {
-    title: daily?.title ?? (save.ending ? 'The Greyhaven files' : (chapter?.title ?? 'Greyhaven case file')),
+    title: daily?.title ?? (save.ending ? 'The Mazhakkunnu files' : (chapter?.title ?? 'Mazhakkunnu case file')),
     rank: daily
       ? 'Dispatch investigator'
       : save.ending

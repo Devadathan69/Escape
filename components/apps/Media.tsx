@@ -44,19 +44,19 @@ function CaptionWatch() {
     <section className="nxv-caption-watch" data-revised={altered} aria-label="Family album caption">
       <div className="nxv-caption-current" role="status" data-testid="live-caption">
         <small>{altered ? 'Revision 02 received · source still open' : 'Family album · revision 01'}</small>
-        <strong>{altered ? 'Adrian Vale, alone.' : 'Summer at Northbank'}</strong>
+        <strong>{altered ? 'No residence at this address.' : 'Our house, Ward Five'}</strong>
       </div>
       <details>
         <summary>Caption revision history</summary>
         <dl>
           <div>
             <dt>01 · Family album</dt>
-            <dd>Summer at Northbank</dd>
+            <dd>Our house, Ward Five</dd>
           </div>
           {altered && (
             <div>
-              <dt>02 · Asterion archive mirror</dt>
-              <dd>Adrian Vale, alone.</dd>
+              <dt>02 · Varsha Records archive mirror</dt>
+              <dd>No residence at this address.</dd>
             </div>
           )}
         </dl>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
-  <title id="title">Reverse side of Emma’s observatory print</title>
-  <desc id="desc">Emma’s trial instruction says the clock was stopped. Ask for the time of exposure and leave it unknown. A line drawing shows the clock hands at 08:12.</desc>
+  <title id="title">Reverse side of Anu’s House No. 17 print</title>
+  <desc id="desc">Anu’s trial instruction says the clock was stopped. Ask for the time of exposure and leave it unknown. A line drawing shows the clock hands at 08:12.</desc>
   <defs><pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7" stroke="#ac9f86" opacity=".18"/></pattern></defs>
   <rect width="800" height="460" fill="#303632"/><g transform="rotate(-2 400 220)">
     <rect x="97" y="56" width="610" height="349" rx="3" fill="#1e2522"/><rect x="90" y="49" width="610" height="349" rx="3" fill="#dacfb9"/><rect x="90" y="49" width="610" height="349" fill="url(#paper)"/>
     <g stroke="#918770" fill="none"><rect x="111" y="70" width="568" height="308"/><path d="M125 132h538m-538 165h416m-416 26h396"/></g>
-    <g fill="#555344" font-family="monospace"><text x="125" y="108" font-size="16" letter-spacing="3">OBSERVATORY / PRINT 17</text><text x="126" y="164" font-size="13">PARTICIPANT COPY · REVERSE</text></g>
-    <g fill="#514534" font-family="Georgia,serif" font-style="italic"><text x="127" y="219" font-size="27">The clock had already stopped.</text><text x="128" y="259" font-size="24">Ask for the time of exposure.</text><text x="128" y="350" font-size="21">Leave it unknown.   — E. V.</text></g>
+    <g fill="#555344" font-family="monospace"><text x="125" y="108" font-size="16" letter-spacing="3">WARD FIVE / PRINT 17</text><text x="126" y="164" font-size="13">PARTICIPANT COPY · REVERSE</text></g>
+    <g fill="#514534" font-family="Georgia,serif" font-style="italic"><text x="127" y="219" font-size="27">The clock had already stopped.</text><text x="128" y="259" font-size="24">Ask for the time of exposure.</text><text x="128" y="350" font-size="21">Leave it unknown.   — A. S.</text></g>
     <g transform="translate(613 292)" fill="none" stroke="#746955" stroke-linecap="round"><circle r="38" stroke-width="2.5"/><circle r="32" stroke-dasharray="1 7"/><path d="M0 0l-17 8M0 0l26-8" stroke-width="3"/></g>
     <text x="612" y="353" text-anchor="middle" fill="#665b47" font-size="12" font-family="monospace">08:12</text>
   </g>

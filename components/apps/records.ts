@@ -28,14 +28,14 @@ const references: Reference[] = [
     title: 'Read me first.txt',
     by: 'NEXUS Records Office',
     folder: 'Desk/Instructions',
-    body: 'This device is a working copy of a fictional Greyhaven archive. Each case has its own source records. Open a record and use Pin evidence to keep it on your board.\n\nSome records have more than one edition. Keep the original wording in view when comparing them. Use Show hidden in Files to inspect withdrawn folders. Discarded records are recoverable in the Recycle bin.',
+    body: 'This device is a working copy of a fictional Mazhakkunnu archive. Each case has its own source records. Open a record and use Pin evidence to keep it on your board.\n\nSome records have more than one edition. Keep the original wording in view when comparing them. Use Show hidden in Files to inspect withdrawn folders. Discarded records are recoverable in the Recycle bin.',
   },
   {
     slug: 'mail-offline',
     app: 'mail',
     kind: 'mail',
     title: 'Archive handover',
-    by: 'Sima Rao · Records Office',
+    by: 'Sindhu Ravi · Records Office',
     folder: 'Inbox',
     body: 'The desk copy arrived intact. For context I have attached our reading-room hours. Keep your investigation notes on the evidence board so they travel with the case.\n\nSima',
   },
@@ -80,7 +80,7 @@ const references: Reference[] = [
     app: 'chat',
     kind: 'chat',
     title: 'Reading-room desk',
-    by: 'Sima Rao',
+    by: 'Sindhu Ravi',
     folder: 'Desk channel',
     body: 'Sima: I can hear the rain on the skylight today. The reading room is open. What do you need?\nDuty desk: The inventory and handover notes are on the drive.',
   },
@@ -89,7 +89,7 @@ const references: Reference[] = [
     app: 'gallery',
     kind: 'image',
     title: 'Enlarger alignment plate',
-    by: 'Greyhaven Print Room',
+    by: 'Janatha Reading Room',
     folder: 'Reference prints',
     body: 'A reference negative of the print room’s alignment target. Four registration corners surround a numbered alignment circle. A crescent scratch crosses the lower right margin. This is a calibration image.',
     detail: 'Contact print • alignment reference • no case assignment',
@@ -129,7 +129,7 @@ const references: Reference[] = [
     app: 'calendar',
     kind: 'calendar',
     title: 'Reading room opens',
-    by: 'Greyhaven City Archive',
+    by: 'Mazhakkunnu Public Reading Room',
     folder: 'Public schedule',
     stamp: 'Every weekday · 09:00 local',
     body: 'Weekday reading room, 09:00–17:00 in the time printed on the public clock. Requests for boxed material close one hour before the reading room.',
@@ -139,7 +139,7 @@ const references: Reference[] = [
     app: 'archive',
     kind: 'archive',
     title: 'Reading-room style card',
-    by: 'Municipal archivist',
+    by: 'Reading room archivist',
     folder: 'Reference/Desk manuals',
     body: 'Current edition of the public desk notice. Carbon copies are retained after each change.',
     versions: [
@@ -151,25 +151,25 @@ const references: Reference[] = [
     slug: 'asterion',
     app: 'browser',
     kind: 'web',
-    title: 'Asterion Systems',
+    title: 'Varsha Records',
     by: 'asterion.gh',
     folder: 'Corporate',
-    body: 'Research on the Greyhaven waterfront.\n\nAsterion maintains archival systems for local collections and research groups. Public visitors may consult the project catalogue in the south reading room. Business enquiries go through the company desk.',
+    body: 'Research on the Mazhakkunnu waterfront.\n\nAsterion maintains archival systems for local collections and research groups. Public visitors may consult the project catalogue in the south reading room. Business enquiries go through the company desk.',
   },
   {
     slug: 'news',
     app: 'browser',
     kind: 'web',
-    title: 'Greyhaven Evening Register',
+    title: 'Mazhakkunnu Evening Register',
     by: 'register.gh',
     folder: 'Local news',
-    body: 'Harbour lamp returns to service\n\nThe old pier light came on again at dusk after a week in the workshop. Two fishers watching from the steps said it looked brighter in the mist. The harbourmaster credited the cleaned glass.\n\nFrom the city desk • local edition',
+    body: 'Reservoir road light returns to service\n\nThe light at the old ferry landing came on again at dusk after a week in the workshop. Two fishers watching from the steps said it looked brighter in the mist. The maintenance clerk credited the cleaned glass.\n\nFrom the panchayat desk • local edition',
   },
   {
     slug: 'papers',
     app: 'browser',
     kind: 'web',
-    title: 'Greyhaven research publications',
+    title: 'Mazhakkunnu research publications',
     by: 'papers.gh',
     folder: 'Publications',
     body: 'Reading a reconstructed record\n\nInstitutional notes distinguish an original observation from an index generated later. Historians keep both, but cite the observation when testing a claim. An index entry is a route back to a source.',
@@ -181,16 +181,16 @@ const references: Reference[] = [
     title: 'Employee directory',
     by: 'directory.asterion.gh',
     folder: 'Staff',
-    body: 'Public contacts\n\nDr. Adrian Vale — Research.\nDr. Lena Hart — Research systems.\nNoah Reed — Corporate security engineering.\nElias Voss — Executive office.\n\nStaff entries reproduce public desk titles. Current case files may contain more precise assignments.',
+    body: 'Public contacts\n\nDr. Nikhil Soman — Research.\nDr. Meera Nair — Research systems.\nNoah Reed — Corporate security engineering.\nElias Menon — Executive office.\n\nStaff entries reproduce public desk titles. Current case files may contain more precise assignments.',
   },
   {
     slug: 'transit',
     app: 'browser',
     kind: 'web',
-    title: 'Greyhaven Transit register',
+    title: 'Mazhakkunnu Transit register',
     by: 'transit.gh',
     folder: 'Transport',
-    body: 'Harbour interchange • Service notices\n\nThe blue-line tram connects the quay, market and municipal archive. For historical enquiries use the date and service name printed on the original ticket. Timetable cards record scheduled times.',
+    body: 'Reservoir road interchange • Service notices\n\nThe blue-line bus connects the ferry landing, market and reading room. For historical enquiries use the date and service name printed on the original ticket. Timetable cards record scheduled times.',
   },
   {
     slug: 'events',
@@ -199,7 +199,7 @@ const references: Reference[] = [
     title: 'City event archive',
     by: 'events.gh',
     folder: 'Civic archive',
-    body: 'From the reading-room catalogues\n\nThe printed collection includes observatory open nights, harbour light festivals and public lectures. Original admission cards are cross-filed by venue and year.',
+    body: 'From the reading-room catalogues\n\nThe printed collection includes ward survey photograph prints, reservoir weather logs and public lectures. Original admission cards are cross-filed by venue and year.',
   },
   {
     slug: 'handbook',
@@ -217,7 +217,7 @@ const references: Reference[] = [
     title: 'Archived website editions',
     by: 'webarchive.gh',
     folder: 'Snapshots',
-    body: 'Archived public notices from the Greyhaven reading room. A snapshot preserves a publication at the time of filing.',
+    body: 'Archived public notices from the Mazhakkunnu reading room. A snapshot preserves a publication at the time of filing.',
     versions: [
       'Earlier edition: Reading-room retrieval requests are collected at the blue tray.',
       'Later edition: Reading-room retrieval requests are collected at the green tray.',
@@ -261,7 +261,7 @@ export function matches(record: DeskRecord, query: string): boolean {
 }
 
 export function evidenceUrl(record: DeskRecord): string {
-  const host = /^[a-z0-9.-]+\.gh$/i.test(record.by) ? record.by : 'records.greyhaven.gh'
+  const host = /^[a-z0-9.-]+\.gh$/i.test(record.by) ? record.by : 'records.mazhakkunnu.gh'
   return `${host}/${record.reference ? 'index' : record.id}`
 }
 

@@ -48,7 +48,7 @@ function Umbrella({ x, y, stage }: { x: number; y: number; stage: number }) {
   )
 }
 
-function Ora({ x, y, stage }: { x: number; y: number; stage: number }) {
+function Bindu({ x, y, stage }: { x: number; y: number; stage: number }) {
   const reach = stage === 1 ? 12 : 0
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -154,7 +154,11 @@ function Room({ cam, stage, sequence }: { cam: number; stage: number; sequence: 
             y={cam === 2 ? 155 : 162}
             stage={sequence ? (stage === 0 ? 1 : 2) : stage}
           />
-          <Ora x={cam === 2 ? 202 : 23} y={cam === 2 ? 75 : 83} stage={sequence ? (stage === 0 ? 1 : 2) : stage} />
+          <Bindu
+            x={cam === 2 ? 202 : 23}
+            y={cam === 2 ? 75 : 83}
+            stage={sequence ? (stage === 0 ? 1 : 2) : stage}
+          />
         </>
       )}
     </>
@@ -206,7 +210,7 @@ export default function EastgateCamera({ id, frame, caption }: { id: string; fra
       </g>
       <g fill="#e1e4ce" fontSize="10" style={labelStyle}>
         <text x="21" y="28">
-          {repeat ? 'EASTGATE / PUBLIC COPY' : `C${cam} / EASTGATE`}
+          {repeat ? 'LOWER JUNCTION / PUBLIC COPY' : `C${cam} / LOWER JUNCTION`}
         </text>
         <text x="20" y="237">
           {stamp}

@@ -23,7 +23,7 @@ export const programs: Record<AppId, { name: string; icon: LucideIcon; tone: str
   mail: { name: 'Mail', icon: Mail, tone: 'mint', purpose: 'Letters and attachments' },
   chat: { name: 'Messenger', icon: MessagesSquare, tone: 'violet', purpose: 'Conversations and replies' },
   gallery: { name: 'Gallery', icon: Images, tone: 'rose', purpose: 'Photographs and metadata' },
-  browser: { name: 'Browser', icon: Globe, tone: 'mint', purpose: 'Greyhaven intranet' },
+  browser: { name: 'Browser', icon: Globe, tone: 'mint', purpose: 'Mazhakkunnu intranet' },
   calendar: { name: 'Calendar', icon: CalendarDays, tone: 'rose', purpose: 'Schedules and revisions' },
   cctv: { name: 'CCTV Viewer', icon: Cctv, tone: 'mint', purpose: 'Camera recordings' },
   audio: { name: 'Audio Player', icon: AudioLines, tone: 'violet', purpose: 'Recordings and transcripts' },

@@ -139,25 +139,25 @@ export function Mailbox({ records, chapter, focusId, openApp }: WorkspaceProps) 
 }
 
 const voiceNotes: [RegExp, string][] = [
-  [/Emma/i, 'I can tell you what I remember. For the date I would rather look at what we kept at the time.'],
+  [/\bAnu\b/i, 'I can tell you what I remember. For the date I would rather look at what we kept at the time.'],
   [
-    /Adrian/i,
+    /\bNikhil\b/i,
     'Keep the first object and the person who made it on the same index card. Otherwise a copy can quietly turn into a witness.',
   ],
   [
-    /Noah|Blue Spool/i,
+    /Biju|Blue Spool/i,
     'A transfer receipt tells you where the record went. It cannot tell you what happened inside the room.',
   ],
   [
-    /Mara/i,
+    /Fathima/i,
     'I need to be able to walk another reporter from this line back to its first witness. Leave that trail intact.',
   ],
   [
-    /Lena|Hart/i,
+    /Meera|Nair/i,
     'Preserve the volunteer’s correction beside the first reading. That lets the next reader see what changed.',
   ],
   [
-    /Voss|Quill|executive/i,
+    /Menon|Lekha|executive/i,
     'The office stands by the wording issued to its named recipients. Enquiries about earlier editions belong with the records desk.',
   ],
   [/ORION/i, 'This account can be traced to its inputs. A missing input leaves the question open.'],

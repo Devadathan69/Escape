@@ -97,7 +97,8 @@ function normalizeProgress<T extends CampaignProgress>(s: T): T {
     s.evidence.some((id) => !s.seen.includes(id))
   )
     throw new Error('This save contains inconsistent progress.')
-  return { ...s, trust: decisionTrust(s.decisions) }
+  const decisions = s.decisions.c12p10 === 'Noah Reed' ? { ...s.decisions, c12p10: 'Biju Thomas' } : s.decisions
+  return { ...s, decisions, trust: decisionTrust(decisions) }
 }
 
 export function parseSave(input: unknown): Save {

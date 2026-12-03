@@ -9,6 +9,52 @@ function hash(value: string) {
   return result
 }
 
+function PumpHouseCamera({ id, frame, caption }: { id: string; frame: number; caption: string }) {
+  const bus = [240, 132, -70][frame] ?? 132
+  return (
+    <svg viewBox="0 0 480 260" role="img" aria-label={caption}>
+      <defs>
+        <pattern id={id} width="13" height="9" patternUnits="userSpaceOnUse">
+          <path d="M2 0l-2 6M10 3l-2 5" stroke="#9fb0a2" strokeOpacity=".3" />
+        </pattern>
+      </defs>
+      <rect width="480" height="260" fill="#2a3d38" />
+      <path d="M0 98L60 83l54 13 103-45 52 24 69-35 142 59v95H0Z" fill="#354943" />
+      <path d="M0 180q173-100 480-70v150H0Z" fill="#56635a" />
+      <path d="M0 227q198-108 480-89" fill="none" stroke="#a6ac92" strokeWidth="2.5" strokeDasharray="18 16" />
+      <path d="M389 134V53h56v81m-75-81l43-25 51 25Z" fill="#313e36" stroke="#9aa08a" strokeWidth="3" />
+      <path d="M356 128V75m-6 0h12" fill="none" stroke="#b7b89c" strokeWidth="3" />
+      <g transform={`translate(${bus} 112)`}>
+        <path d="M14 68l-30 14H11l14-13Z" fill="#d8d6ad" opacity=".45" />
+        <rect width="164" height="67" rx="12" fill="#b2ad88" stroke="#3c4d40" strokeWidth="3" />
+        <path d="M7 42h149v15H7Z" fill="#68786b" />
+        <path d="M12 14h20v25H12m28-25h20v25H40m28-25h20v25H68m28-25h20v25H96m28-25h28v49h-28" fill="#3f5148" />
+        <circle cx="28" cy="67" r="12" fill="#273832" />
+        <circle cx="137" cy="67" r="12" fill="#273832" />
+        <circle cx="6" cy="54" r="5" fill="#e2dbb5" />
+      </g>
+      {frame > 0 && (
+        <g transform={`translate(${frame === 1 ? 278 : 306} 113)`}>
+          <path
+            d="M-10 13Q-9-7 8 0l5 14-2 25H-13ZM-8 38l-3 20M6 38l6 20"
+            fill="#252f2b"
+            stroke="#293933"
+            strokeWidth="4"
+          />
+          <path d="M-9 25l7 2-1 8-7-1Z" fill="#aead93" />
+        </g>
+      )}
+      <rect width="480" height="260" fill={`url(#${id})`} />
+      <text x="14" y="22" fill="#d3dbc6" fontFamily="monospace" fontSize="12">
+        R17 / PUMP HOUSE
+      </text>
+      <text x="14" y="243" fill="#d3dbc6" fontFamily="monospace" fontSize="12">
+        {caption.slice(0, 8)} IST
+      </text>
+    </svg>
+  )
+}
+
 export function Plate({
   record,
   frame,
@@ -34,7 +80,9 @@ export function Plate({
   return (
     <div className="nxv-plate">
       <div style={{ transform: `scale(${zoom}) rotate(${rotation}deg)` }} className="nxv-plate-transform">
-        {scene && record.id.startsWith('c03') ? (
+        {scene && record.id === 'c03a19' ? (
+          <PumpHouseCamera id={`${uid}-rain`} frame={frame} caption={title} />
+        ) : scene && record.id.startsWith('c03') ? (
           <EastgateCamera id={record.id} frame={frame!} caption={title} />
         ) : hasImage ? (
           <Image src={record.media!} width={740} height={430} unoptimized alt={title} />

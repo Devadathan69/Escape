@@ -18,7 +18,7 @@ export const ROUTES: Record<EndingFamilyId, Route> = {
   truth: base,
   witness: { ...base, packet: 'Withhold package', fate: 'Seal testimony' },
   silence: { ...base, trust: 'Send the full archive', packet: 'Unfiltered bundle' },
-  'false-verdict': { ...base, accusation: 'Noah Reed' },
+  'false-verdict': { ...base, accusation: 'Biju Thomas' },
   'last-memory': { ...base, fate: 'Disable ORION' },
   guardian: { ...base, fate: 'Restrict ORION' },
   archivist: { ...base, fate: 'Deposit with archivist', optional: true },

@@ -1,12 +1,12 @@
-# ESCAPE.EXE
+# ESCAPE.EXE — House No. 17
 
-*Every file is a clue. Every message is a lie. Nothing is what it seems.*
+വീട്ടുനമ്പർ 17
 
-A researcher disappears in Greyhaven. His laptop holds two receipts that place him on opposite sides of the city at the same time. One has a porter’s signature. The other came from an itinerary service. As the investigator, you decide what the evidence can establish and what to leave open.
+On the night of a monsoon blackout in Mazhakkunnu, a fictional town in Idukki, your brother’s phone sends a warning from a house the register says never existed. Follow the last bus, the old ward records and the voices that ORION put into the public account.
 
 ESCAPE.EXE is a free, single-player mystery set inside **NEXUS OS**, a fictional operating system. The complete campaign runs in a desktop or mobile browser. Play can begin without an account, an API key or a game server.
 
-![ESCAPE.EXE title screen with the Greyhaven Observatory archive plate](docs/screenshots/title.png)
+![House No. 17 title screen on a rain-dark lane in Mazhakkunnu](docs/screenshots/title.png)
 
 ## Play locally
 
@@ -35,7 +35,8 @@ Choose **Begin investigation**, select a difficulty, and open the Casebook. Pick
 ## At the desk
 
 - Work through 121 required findings and 12 optional discoveries across 12 devices. Four turning points reshape later records and lead to 100 authored outcomes across ten finales.
-- Catch the Gallery rewriting a caption, match the same moment on two surveillance clocks, and investigate a reconstruction that cites your own report.
+- Catch the family album erasing an address, sync two surveillance clocks, and scrub the last bus at Pump House Stop.
+- Play offline recordings with readable English transcripts. Read Malayalam dialogue alongside translations. Take Sasi’s nine-minute denial seriously enough to listen to the background.
 - Explore files, mail, chats, calendars, photographs, camera sequences, recordings, deleted items, web snapshots, archive revisions, the simulated terminal and the later ORION console.
 - Pin records to a persistent Evidence Board. Connect sources, annotate them and place them on a timeline. Reopen earlier case files when a later finding needs an older record.
 - Fork at a major decision and keep the endings you already discovered. Export a closing file to carry that outcome into a future case.
@@ -46,18 +47,18 @@ Choose **Begin investigation**, select a difficulty, and open the Casebook. Pick
 
 | Case | Device or collection | Investigation | Required |
 | --- | --- | --- | ---: |
-| 01 · The Vanishing | Adrian’s laptop | Compare the records of a missing appointment. | 8 |
-| 02 · Dead Signal | Handset backup | Reassemble the last six communications. | 9 |
-| 03 · The Silent Witness | Eastgate review station | Align camera clocks and inspect a disputed departure. | 9 |
-| 04 · Identity Zero | Personnel archive | Reconcile histories attached to one employee. | 10 |
-| 05 · Project ORION | Research workstation | Follow a proposal from approval to implementation. | 10 |
-| 06 · The False Memory | Reconstruction reader | Audit two accounts of the same afternoon. | 10 |
-| 07 · Ghost Protocol | Diagnostic theatre | Work out why a process pauses over disputed originals. | 10 |
-| 08 · The Mole | Internal post office | Establish who could have delivered a meeting change. | 10 |
-| 09 · Blackout | Bindery recovery bench | Restore an evidence archive from surviving copies. | 11 |
-| 10 · The Other Side | Participant’s copy | Revisit the investigation through a trial participant’s records. | 10 |
-| 11 · Patient Zero | Development cabinet | Build a sourced chronology of the project. | 12 |
-| 12 · ESCAPE.EXE | Final reconstruction desk | Authenticate a message and decide the fate of the archive. | 12 |
+| 01 · House No. 17 | Nikhil’s laptop | Compare an official register with a family artifact. | 8 |
+| 02 · What Sasi Heard | Handset backup | Recover the last six communications. | 9 |
+| 03 · The Last Bus | Lower Junction depot | Align cameras and inspect a disputed departure. | 9 |
+| 04 · A Man Made of Three | Personnel copy | Trace a witness back to the people whose accounts were used. | 10 |
+| 05 · Project ORION | Relief survey pilot | Identify who changed the purpose of a voluntary study. | 10 |
+| 06 · You Said This | Relief Camp Hall | Audit two accounts of an afternoon and a borrowed voice. | 10 |
+| 07 · Someone in the Reader | Paper diagnostic model | Find the process preserving disputed originals. | 10 |
+| 08 · Who Moved the Stop? | Contractor dispatch box | Establish who delivered a change to Nikhil’s route. | 10 |
+| 09 · When the Lights Go | Janatha Reading Room | Restore an archive during the blackout. | 11 |
+| 10 · Anu’s Copy | Family kitchen archive | Read the consent record from a participant’s side. | 10 |
+| 11 · Before the Machine | Accession cupboard | Build a sourced chronology of the project. | 12 |
+| 12 · House No. 17 · The Disclosure | Ward Five disclosure desk | Authenticate a message and decide who may see it. | 12 |
 
 ## Accessibility and privacy
 
